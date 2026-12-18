@@ -117,7 +117,6 @@ fabric.properties
 .cache/
 node_modules/
 docs/build/
-ui-bundle.zip
 
 # Playwright
 test-results/
