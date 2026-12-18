@@ -1,9 +1,17 @@
 * xref:index.adoc[Home]
-* xref:overview.adoc[Overview]
-* xref:background.adoc[Background]
-* xref:terminology.adoc[Terminology]
-* xref:concepts.adoc[Concepts]
-* xref:files-and-directories.adoc[Files and Directories]
-* xref:data.adoc[Data]
-* xref:getting-started.adoc[Getting Started]
-* xref:components.adoc[Components]
+* Get started
+** xref:getting-started.adoc[Getting Started]
+* Understand
+** xref:overview.adoc[Overview]
+** xref:concepts.adoc[Concepts]
+** xref:terminology.adoc[Terminology]
+* Reference
+** xref:data.adoc[Data]
+** xref:files-and-directories.adoc[Files and Directories]
+** xref:components.adoc[Components]
+* Use with AI and editors
+** xref:reqstool-client::mcp.adoc[MCP Server]
+** xref:reqstool-client::lsp.adoc[LSP Server]
+** xref:reqstool-ai::index.adoc[AI Agent Plugin]
+* About
+** xref:about.adoc[About]

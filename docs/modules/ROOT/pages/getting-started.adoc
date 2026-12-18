@@ -1,36 +1,76 @@
 = Getting Started
 
-== Java projects
+Pick the path that fits you.
 
-. Add the xref:reqstool-java-annotations::index.adoc[Java Annotations] dependency to your project
+[cols="1,3"]
+|===
+| <<tour>> | See reqstool work on a finished example, in five minutes
+| <<your-project>> | Add reqstool to a Java, Python or TypeScript project
+| <<ai-agent>> | Let an AI agent set up and query reqstool
+| <<editor>> | Get hover and diagnostics for requirements in your editor
+|===
+
+[[tour]]
+== Five-minute tour
+
+Run the CLI against the xref:reqstool-demo::index.adoc[Demo Project], which has requirements, SVCs, annotations and test results.
+
+[source,bash]
+----
+pipx install reqstool
+git clone https://github.com/reqstool/reqstool-demo
+cd reqstool-demo
+./mvnw verify
+reqstool status local -p docs/reqstool
+reqstool report --format asciidoc local -p docs/reqstool
+----
+
+[[your-project]]
+== Your project
+
+Install the CLI once: `pipx install reqstool`. Then follow your language.
+
+=== Java
+
+. Add the xref:reqstool-java-annotations::index.adoc[Java Annotations] dependency
 . Annotate implementations with `@Requirements("REQ_001")` and tests with `@SVCs("SVC_001")`
 . Add the xref:reqstool-java-maven-plugin::index.adoc[Maven Plugin] or xref:reqstool-java-gradle-plugin::index.adoc[Gradle Plugin] to your build
-. The plugin assembles a ZIP artifact with requirements, annotations, and test results
-. Install the CLI: `pipx install reqstool`
-. Run: `reqstool status local -p docs/reqstool`
+. Build; the plugin assembles a ZIP with requirements, annotations and test results
+. Run `reqstool status local -p docs/reqstool`
 
-See the xref:reqstool-demo::index.adoc[Demo Project] for a complete working example.
-
-== Python projects
+=== Python
 
 . Add `reqstool-python-decorators` as a dependency
 . Decorate implementations with `@Requirements("REQ_001")` and tests with `@SVCs("SVC_001")`
 . Add the xref:reqstool-python-hatch-plugin::index.adoc[Hatch Plugin] or xref:reqstool-python-poetry-plugin::index.adoc[Poetry Plugin] to your build
-. Install the CLI: `pipx install reqstool`
-. Run: `reqstool status local -p docs/reqstool`
+. Run `reqstool status local -p docs/reqstool`
 
-== TypeScript projects
+=== TypeScript
 
 . Add `@reqstool/reqstool-typescript-tags` as a dev dependency
-. Tag your code with reqstool annotations
-. Run the tag processor: `reqstool-typescript-tags --inputs src,tests --output docs/reqstool/annotations.yml`
-. Install the CLI: `pipx install reqstool`
-. Run: `reqstool status local -p docs/reqstool`
+. Tag your code with JSDoc:
++
+[source,typescript]
+----
+/**
+ * @Requirements REQ_001
+ */
+export function hello(): string {
+    return 'hello'
+}
+----
+. Generate the annotations: `reqstool-typescript-tags tags --inputs src,tests --output docs/reqstool/annotations.yml`
+. Run `reqstool status local -p docs/reqstool`
 
-== VS Code integration
+[[ai-agent]]
+== With an AI agent
 
-Install the https://github.com/reqstool/reqstool-vscode[VS Code Extension] from the marketplace to get hover information for requirements and SVCs directly in your editor.
+. Install the xref:reqstool-ai::index.adoc[reqstool-ai] plugin for Claude Code or GitHub Copilot CLI (see xref:reqstool-ai::installation.adoc[Installation])
+. Run `/reqstool:init` to scaffold the project configuration
+. Let the agent query your requirements through the xref:reqstool-client::mcp.adoc[MCP server]: `reqstool mcp local -p docs/reqstool`
+. Agents and editors can also use the xref:reqstool-client::lsp.adoc[LSP server]: `reqstool lsp`
 
-== AI-assisted workflow
+[[editor]]
+== In your editor
 
-Use xref:reqstool-ai::index.adoc[reqstool-ai] to integrate requirements management into AI coding assistants like Claude Code.
+Install the https://marketplace.visualstudio.com/items?itemName=reqstool.reqstool[VS Code extension] for hover information on requirements and SVCs. Other editors can connect to the xref:reqstool-client::lsp.adoc[LSP server].
