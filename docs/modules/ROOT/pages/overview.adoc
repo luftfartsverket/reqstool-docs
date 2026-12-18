@@ -1,4 +1,47 @@
-= Overview
+= How reqstool works
+
+== What is reqstool?
+
+reqstool is an open-source toolchain for managing software requirements with full traceability to implementation and test results.
+
+* **Define** requirements in YAML files with references between systems and microservices
+* **Annotate** code to link implementations and tests to requirements (Java, Python, TypeScript)
+* **Verify** that every requirement is implemented, tested, and passing
+* **Report** with generated AsciiDoc/PDF reports for auditors and stakeholders
+* **Export** data in JSON format for custom tooling and integrations
+
+== How it works
+
+[mermaid]
+....
+graph LR
+    A["Requirements (YAML)"] --> D["reqstool"]
+    B["Annotations (@Requirements, @SVCs)"] --> D
+    C["Test Results (JUnit XML)"] --> D
+    D --> E["Status (console)"]
+    D --> F["Report (AsciiDoc, Markdown)"]
+    D --> G["Export (JSON)"]
+....
+
+== Ecosystem
+
+See xref:components.adoc[Components] for every library, plugin and tool.
+
+== Quick start
+
+. Install the CLI: `pipx install reqstool`
+. Define requirements in `docs/reqstool/requirements.yml`
+. Annotate your code with `@Requirements` and `@SVCs`
+. Add a build plugin for your ecosystem (xref:reqstool-java-maven-plugin::index.adoc[Maven], xref:reqstool-java-gradle-plugin::index.adoc[Gradle], xref:reqstool-python-hatch-plugin::index.adoc[Hatch], or xref:reqstool-python-poetry-plugin::index.adoc[Poetry])
+. Run `reqstool status local -p docs/reqstool`
+
+See xref:getting-started.adoc[Getting Started] for detailed instructions per language.
+
+== License
+
+All reqstool components are licensed under the https://opensource.org/license/mit/[MIT License] unless otherwise noted.
+
+== Details
 
 reqstool is a tool for managing requirements with related software verification cases (aka tests) and verification results (test results).
 
