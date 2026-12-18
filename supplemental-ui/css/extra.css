@@ -469,6 +469,17 @@ footer.footer {
   color: rgba(255, 255, 255, 0.78);
 }
 
+.hljs-comment,
+.hljs-quote,
+.hljs-meta {
+  color: var(--fg-muted);
+}
+
+.hljs-built_in,
+.hljs-builtin-name {
+  color: #00698a;
+}
+
 [data-theme="dark"] .hljs-comment,
 [data-theme="dark"] .hljs-quote,
 [data-theme="dark"] .hljs-meta {
