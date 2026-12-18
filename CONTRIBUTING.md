@@ -6,7 +6,7 @@ For DCO sign-off, commit conventions, and code review process, see the organizat
 
 ## Prerequisites
 
-- Node.js 18+
+- Node.js 22.12+
 - npm
 - All reqstool repos cloned as siblings (for local build)
 

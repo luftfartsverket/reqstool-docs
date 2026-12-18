@@ -14,7 +14,7 @@ function findOverflowing() {
   for (const element of document.body.querySelectorAll("*")) {
     const box = element.getBoundingClientRect();
     if (box.width === 0 || box.height === 0) continue;
-    if (box.right > viewport + 1 && !scrolls(element)) {
+    if ((box.right > viewport + 1 || box.left < -1) && !scrolls(element)) {
       offenders.push(`${element.tagName.toLowerCase()}.${element.className}`.slice(0, 80));
     }
   }
