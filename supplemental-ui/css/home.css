@@ -1,0 +1,277 @@
+.home {
+  --gutter: max(1.5rem, calc((100% - 72rem) / 2));
+  background: radial-gradient(60rem 28rem at 70% 0, color-mix(in srgb, var(--brand-green) 18%, transparent), transparent) no-repeat;
+  font-family: var(--font-sans);
+  color: var(--fg);
+  line-height: 1.6;
+}
+
+.home h1 {
+  margin: 0;
+  padding: 5.5rem var(--gutter) 0;
+  max-width: calc(46rem + 2 * var(--gutter));
+  font-size: clamp(2.5rem, 6vw, 4.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  color: var(--fg);
+}
+
+.home #preamble {
+  padding: 0 var(--gutter) 3.5rem;
+}
+
+.home #preamble .sectionbody {
+  max-width: 44rem;
+}
+
+.home #preamble > .sectionbody > .paragraph:first-child p {
+  margin: 1.5rem 0 0;
+  font-size: 1.3rem;
+  line-height: 1.5;
+  color: var(--fg-muted);
+}
+
+.home .buttons p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 2rem 0 0;
+}
+
+.home a.button {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--fg);
+  background: var(--bg);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.home a.button:hover {
+  border-color: var(--brand-green);
+  color: var(--fg);
+}
+
+.home a.button.primary {
+  background: var(--brand-green);
+  border-color: var(--brand-green);
+  color: #fff;
+}
+
+[data-theme="dark"] .home a.button.primary {
+  color: #0f1411;
+}
+
+.home a.button.primary:hover {
+  filter: brightness(1.1);
+  color: #fff;
+}
+
+[data-theme="dark"] .home a.button.primary:hover {
+  color: #0f1411;
+}
+
+.home .strip {
+  margin-top: 2.5rem;
+}
+
+.home .strip ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--fg-muted);
+  font-size: 0.95rem;
+}
+
+.home .strip li {
+  margin: 0;
+}
+
+.home .strip p {
+  margin: 0;
+}
+
+.home .sect1 {
+  padding: 4.5rem var(--gutter);
+}
+
+.home .sect1.alt {
+  background: var(--bg-subtle);
+  border-block: 1px solid var(--border);
+}
+
+.home .sect1 > h2 {
+  max-width: 48rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.home .sect1 > .sectionbody > .paragraph p,
+.home .sect1 > .sectionbody > .paragraph {
+  max-width: 48rem;
+  font-size: 1.125rem;
+  color: var(--fg-muted);
+}
+
+.home .cards > .content,
+.home .cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1.25rem;
+  margin: 2rem 0 0;
+}
+
+.home .cards.tiles {
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+
+.home .cards.steps {
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+}
+
+.home .card {
+  margin: 0;
+  padding: 1.5rem;
+  min-width: 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+}
+
+.home .card > .content {
+  background: none;
+  padding: 0;
+  border: 0;
+}
+
+.home .card .title {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.home .card .title a {
+  text-decoration: none;
+}
+
+.home .card p {
+  margin: 0 0 0.75rem;
+  color: var(--fg-muted);
+}
+
+.home .cards.tiles .card {
+  padding: 1.1rem 1.25rem;
+}
+
+.home .cards.tiles .card p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.home .cards.tiles .card:hover {
+  border-color: var(--brand-green);
+}
+
+.home .cards.compact .card {
+  background: transparent;
+  box-shadow: none;
+}
+
+.home pre,
+.home .listingblock pre {
+  margin: 0.75rem 0 0;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  background: var(--bg-code);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.home pre code {
+  background: none;
+  padding: 0;
+  font-family: inherit;
+}
+
+.home .listingblock {
+  max-width: 48rem;
+  margin: 2rem 0 0;
+}
+
+.home .listingblock > .title {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--fg-muted);
+}
+
+.home .card .listingblock {
+  margin: 0.75rem 0 0;
+}
+
+.home .sect1 a {
+  color: var(--link);
+}
+
+.home .sect1 > .sectionbody > .paragraph:last-child a {
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .home h1 {
+    padding-top: 3rem;
+  }
+
+  .home .sect1 {
+    padding-block: 3rem;
+  }
+
+  .home .cards.steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+[data-theme="dark"] .home .hljs-keyword,
+[data-theme="dark"] .home .hljs-built_in,
+[data-theme="dark"] .home .hljs-title,
+[data-theme="dark"] .home .hljs-title.function_,
+[data-theme="dark"] .home .hljs-attr,
+[data-theme="dark"] .home .hljs-meta {
+  color: #9ccc9c;
+}
+
+[data-theme="dark"] .home .hljs-string,
+[data-theme="dark"] .home .hljs-literal,
+[data-theme="dark"] .home .hljs-number {
+  color: #f4a98a;
+}
+
+[data-theme="dark"] .home .hljs-punctuation,
+[data-theme="dark"] .home .hljs-bullet {
+  color: var(--fg-muted);
+}
+
+.home .strip a {
+  color: var(--fg-muted);
+}
+
+.home .strip a:hover {
+  color: var(--link);
+}
