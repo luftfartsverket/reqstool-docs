@@ -7,12 +7,7 @@ permissions:
   contents: read
 
 jobs:
-  build:
-    uses: reqstool/.github/.github/workflows/common-build-docs.yml@e0b079e742ebd318c5a17fdb578d074538faefbc # feat/docs-site-check
-    with:
-      log-failure-level: error
-
   test-site:
-    uses: reqstool/.github/.github/workflows/common-test-docs-site.yml@e0b079e742ebd318c5a17fdb578d074538faefbc # feat/docs-site-check
+    uses: reqstool/.github/.github/workflows/common-test-docs-site.yml@e576e2fb322cccd943b61cebcbaf8379cb0aafca # feat/docs-site-check
     with:
       site-ref: ${{ github.sha }}
