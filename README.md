@@ -59,4 +59,4 @@ MIT License.
 
 The default Antora UI is vendored as `ui/ui-bundle.zip` (no snapshot builds), with our overrides in `supplemental-ui/`. The `Update UI bundle` workflow runs monthly and opens a PR when the upstream stable bundle differs.
 
-PRs opened with the default `GITHUB_TOKEN` do not trigger CI. To get CI on the update PR, add a repository secret `UI_BUNDLE_PR_TOKEN` (a fine-grained PAT or GitHub App token with contents and pull-requests write); the workflow falls back to `GITHUB_TOKEN`, in which case close and reopen the PR to run checks.
+PRs opened with the default `GITHUB_TOKEN` do not trigger CI. To get CI on the update PR, add a repository secret `UI_BUNDLE_PR_TOKEN` holding a fine-grained personal access token (contents and pull-requests write, this repository only). Do not store a GitHub App installation token: it expires after an hour. Without the secret the workflow falls back to `GITHUB_TOKEN`; close and reopen the PR to run checks.

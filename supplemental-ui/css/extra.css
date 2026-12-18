@@ -448,7 +448,7 @@ body,
   color: var(--fg);
 }
 
-.nav-panel-explore .versions a {
+.nav-panel-explore .component .version:not(.is-current) a {
   background: var(--bg-subtle);
   border-color: var(--border);
 }
@@ -465,6 +465,7 @@ body,
 
 footer.footer {
   background-color: var(--header-bg);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 [data-theme="dark"] .hljs-comment,
@@ -535,4 +536,15 @@ kbd {
   background: #fff;
   border-radius: 8px;
   padding: 0.75rem;
+}
+
+.admonitionblock .title,
+.doc .exampleblock .title,
+.doc .imageblock .title,
+.doc .listingblock .title,
+.doc .literalblock .title,
+.doc .openblock .title,
+.doc .videoblock .title,
+.doc table.tableblock caption {
+  color: var(--fg-muted);
 }
