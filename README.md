@@ -54,3 +54,7 @@ See the organization-wide [CONTRIBUTING.md](https://github.com/reqstool/.github/
 ## License
 
 MIT License.
+
+## UI bundle
+
+The default Antora UI is vendored as `ui/ui-bundle.zip` (no snapshot builds), with our overrides in `supplemental-ui/`. The `Update UI bundle` workflow runs monthly and opens a PR when the upstream stable bundle differs.
