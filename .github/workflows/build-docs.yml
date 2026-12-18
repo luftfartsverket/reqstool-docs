@@ -8,6 +8,6 @@ permissions:
 
 jobs:
   test-site:
-    uses: reqstool/.github/.github/workflows/common-test-docs-site.yml@00550d1e046c8c4acde6457ca73da6b4341a7ff3 # feat/docs-site-check
+    uses: reqstool/.github/.github/workflows/common-test-docs-site.yml@eb478a89dab26d1616b07ab87cea57b041d773b9 # main (#500, unreleased)
     with:
       site-ref: ${{ github.sha }}
