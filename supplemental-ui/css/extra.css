@@ -437,3 +437,86 @@ body,
 .main {
   overflow-x: clip;
 }
+
+.nav-panel-explore .components {
+  background: var(--bg-code);
+  box-shadow: inset 0 1px 5px var(--border);
+}
+
+.nav-panel-explore .component .title a,
+.nav-panel-explore .versions a {
+  color: var(--fg);
+}
+
+.nav-panel-explore .versions a {
+  background: var(--bg-subtle);
+  border-color: var(--border);
+}
+
+.search-result-dropdown-menu .search-result-dataset,
+.search-result-dropdown-menu .search-result-item {
+  background: var(--bg);
+}
+
+.search-result-dropdown-menu .search-result-item:hover,
+.search-result-dropdown-menu .search-result-item:focus {
+  background: var(--bg-subtle);
+}
+
+footer.footer {
+  background-color: var(--header-bg);
+}
+
+[data-theme="dark"] .hljs-comment,
+[data-theme="dark"] .hljs-quote,
+[data-theme="dark"] .hljs-meta {
+  color: #8b9a90;
+}
+
+[data-theme="dark"] .hljs-keyword,
+[data-theme="dark"] .hljs-selector-tag,
+[data-theme="dark"] .hljs-subst {
+  color: #e3e8e4;
+}
+
+[data-theme="dark"] .hljs-literal,
+[data-theme="dark"] .hljs-number,
+[data-theme="dark"] .hljs-tag .hljs-attr,
+[data-theme="dark"] .hljs-template-variable,
+[data-theme="dark"] .hljs-variable {
+  color: #4dd0e1;
+}
+
+[data-theme="dark"] .hljs-doctag,
+[data-theme="dark"] .hljs-string {
+  color: #ff8a80;
+}
+
+[data-theme="dark"] .hljs-section,
+[data-theme="dark"] .hljs-selector-id,
+[data-theme="dark"] .hljs-title,
+[data-theme="dark"] .hljs-class .hljs-title,
+[data-theme="dark"] .hljs-type {
+  color: #ffab91;
+}
+
+[data-theme="dark"] .hljs-attribute,
+[data-theme="dark"] .hljs-name,
+[data-theme="dark"] .hljs-tag {
+  color: #90caf9;
+}
+
+[data-theme="dark"] .hljs-link,
+[data-theme="dark"] .hljs-regexp {
+  color: #81c784;
+}
+
+[data-theme="dark"] .hljs-bullet,
+[data-theme="dark"] .hljs-symbol {
+  color: #f48fb1;
+}
+
+[data-theme="dark"] .hljs-built_in,
+[data-theme="dark"] .hljs-builtin-name {
+  color: #4fc3f7;
+}

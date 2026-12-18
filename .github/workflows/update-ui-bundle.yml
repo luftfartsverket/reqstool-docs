@@ -13,11 +13,17 @@ env:
   BUNDLE_URL: https://gitlab.com/antora/antora-ui-default/-/jobs/artifacts/HEAD/raw/build/ui-bundle.zip?job=bundle-stable
   BRANCH: chore/update-ui-bundle
 
+concurrency:
+  group: update-ui-bundle
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          ref: main
 
       - name: Download latest stable bundle
         run: curl -fsSL -o "$RUNNER_TEMP/ui-bundle.zip" "$BUNDLE_URL"
