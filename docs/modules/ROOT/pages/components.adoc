@@ -21,17 +21,17 @@
 
 | xref:reqstool-java-annotations::index.adoc[Java Annotations]
 | `@Requirements` and `@SVCs` annotations
-| Java 21+
+| Java 25+
 | https://central.sonatype.com/search?q=io.github.reqstool[Maven Central]
 
 | xref:reqstool-java-maven-plugin::index.adoc[Maven Plugin]
 | Maven build plugin for assembling reqstool ZIP artifacts
-| Java 21+
+| Java 25+
 | https://central.sonatype.com/search?q=io.github.reqstool[Maven Central]
 
 | xref:reqstool-java-gradle-plugin::index.adoc[Gradle Plugin]
 | Gradle build plugin for assembling reqstool ZIP artifacts
-| Java 21+
+| Java 25+
 | https://plugins.gradle.org/plugin/io.github.reqstool.gradle-plugin[Gradle Plugin Portal]
 
 |===
@@ -78,13 +78,21 @@
 |===
 | Component | Description | Language
 
-| https://github.com/reqstool/reqstool-vscode[VS Code Extension]
+| https://marketplace.visualstudio.com/items?itemName=reqstool.reqstool[VS Code Extension]
 | Hover information and file watching for reqstool in VS Code
 | TypeScript
 
-| xref:reqstool-ai::index.adoc[AI Integration]
-| AI-assisted requirements management (Claude Code skills and conventions)
-| Shell
+| xref:reqstool-client::mcp.adoc[MCP Server]
+| Requirements, SVCs and traceability status as tools for AI agents (`reqstool mcp`, part of the CLI)
+| Python
+
+| xref:reqstool-client::lsp.adoc[LSP Server]
+| Hover, completion, go-to-definition and diagnostics for editors and agents (`reqstool lsp`, part of the CLI)
+| Python
+
+| xref:reqstool-ai::index.adoc[AI Agent Plugin]
+| Skills for requirements traceability in Claude Code and GitHub Copilot CLI
+| Markdown
 
 |===
 

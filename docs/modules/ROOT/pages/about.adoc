@@ -1,0 +1,13 @@
+= About
+
+reqstool lets you define requirements, say _where a requirement is implemented_ and show whether _the tests for it have passed or failed_.
+
+The idea was conceived by Jimisola Laursen (@jimisola/@lfvjimisola) when working for LFV (Sweden's leading Air Navigation Provider). The aviation industry has strong regulations in all aspects, including software, with a lot of requirements.
+
+== License
+
+reqstool is open source under the MIT license, except https://github.com/reqstool/reqstool-ai[reqstool-ai], which is licensed under Apache 2.0.
+
+== Source
+
+All components live in the https://github.com/reqstool[reqstool GitHub organization]; see xref:components.adoc[Components] for the list.
