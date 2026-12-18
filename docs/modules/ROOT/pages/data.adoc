@@ -91,7 +91,7 @@ For example:
 
 [source,bash]
 ----
-reqstool report-asciidoc local -p /home/ms001/requirements
+reqstool report --format asciidoc local -p /home/ms001/requirements
 ----
 
 reqstool will look for the files above in the folder specified by the `-p` argument.
@@ -205,6 +205,8 @@ The https://github.com/reqstool/reqstool-typescript-tags[reqstool TypeScript Tag
 
 == Variant Data Matrix
 
+`variant` in the `requirements.yml` metadata is advisory. Parsing is presence-based: reqstool reads whichever of the files below exist. The matrix shows what each variant typically contains.
+
 |===
 | Variant | Requirements | Annotations (implementation) | Annotations (tests) | Software Verification Cases | Automated Tests | Manual Verification Results
 
@@ -272,7 +274,7 @@ imports:
     - env_token: PYPI_TOKEN
       url: https://pypi.org/project/reqstool/
       package: reqstool
-      version: 0.4.7
+      version: 1.1.0
 ----
 
 === Mixed Import Sources

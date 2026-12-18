@@ -21,7 +21,7 @@ Central documentation site for the [reqstool](https://github.com/reqstool) ecosy
 | Python Decorators | [reqstool-python-decorators](https://github.com/reqstool/reqstool-python-decorators) |
 | Hatch Plugin | [reqstool-python-hatch-plugin](https://github.com/reqstool/reqstool-python-hatch-plugin) |
 | Poetry Plugin | [reqstool-python-poetry-plugin](https://github.com/reqstool/reqstool-python-poetry-plugin) |
-| VS Code Extension | [reqstool-vscode-extension](https://github.com/reqstool/reqstool-vscode-extension) |
+| VS Code Extension | [reqstool-vscode](https://github.com/reqstool/reqstool-vscode) |
 | TypeScript Tags | [reqstool-typescript-tags](https://github.com/reqstool/reqstool-typescript-tags) |
 | AI Integration | [reqstool-ai](https://github.com/reqstool/reqstool-ai) |
 | Demo Project | [reqstool-demo](https://github.com/reqstool/reqstool-demo) |
