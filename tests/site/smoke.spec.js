@@ -43,6 +43,22 @@ test("the overflow check flags a wide element", async ({ page }) => {
   expect(offenders.join()).toContain("injected-wide");
 });
 
+test("the overflow check flags an element clipped at the left edge", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto("/");
+  await page.evaluate(() => {
+    const clipped = document.createElement("div");
+    clipped.style.position = "relative";
+    clipped.style.left = "-20px";
+    clipped.style.width = "100px";
+    clipped.style.height = "10px";
+    clipped.className = "injected-left";
+    document.body.appendChild(clipped);
+  });
+  const offenders = await page.evaluate(findOverflowing);
+  expect(offenders.join()).toContain("injected-left");
+});
+
 test("home has nothing wider than the viewport at 375 px", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto("/");
