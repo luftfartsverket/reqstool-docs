@@ -27,3 +27,15 @@ npm run build:local
 # Preview the built site
 npm run preview
 ```
+
+## Smoke test the site
+
+Build the site, then run the Playwright suite (Chromium only) against `docs/build/site`:
+
+```bash
+npm run build
+npx playwright install chromium
+npm run test:site
+```
+
+Pull requests run the same build and suite in CI. The site is also published daily, so docs merged in a component repo go live within a day.
