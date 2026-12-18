@@ -8,12 +8,12 @@ reqstool links each requirement to the code that implements it and the tests tha
 xref:getting-started.adoc[Get started,role="button primary"] xref:reqstool-demo::index.adoc[See the demo,role="button"] https://github.com/reqstool[GitHub,role="button"]
 
 [.strip]
-* Java
-* Python
-* TypeScript
-* VS Code
-* Claude Code
-* GitHub Copilot
+* xref:reqstool-java-annotations::index.adoc[Java]
+* xref:reqstool-python-decorators::index.adoc[Python]
+* xref:reqstool-typescript-tags::index.adoc[TypeScript]
+* https://github.com/reqstool/reqstool-vscode[VS Code]
+* xref:reqstool-ai::index.adoc[Claude Code]
+* xref:reqstool-ai::index.adoc[GitHub Copilot]
 
 [.alt]
 == Traceability that lives in a spreadsheet does not hold
@@ -86,7 +86,7 @@ COMPLETE (1)
 INCOMPLETE (5)
   REQ_FAILING_TEST  test failed
   ...
-1/6 complete · FAIL
+1/6 complete · 5 incomplete · FAIL
 ----
 ****
 --
@@ -123,18 +123,26 @@ xref:reqstool-ai::index.adoc[reqstool-ai documentation]
 ****
 --
 
-.An agent asking the MCP server about a failing requirement (raw tool call and response from reqstool 1.1.0 running on reqstool-demo)
-[source,json]
+.An agent asking the MCP server about a failing requirement: tool call and result as returned by reqstool 1.1.0 on reqstool-demo (JSON re-indented)
+[source,text]
 ----
-→ tools/call  get_requirement_status  {"id": "REQ_FAILING_TEST"}
+tools/call  get_requirement_status  {"id": "REQ_FAILING_TEST"}
 
-← {
-    "id": "REQ_FAILING_TEST",
-    "lifecycle_state": "effective",
-    "completed": false,
-    "implementations": 2,
-    "automated_tests": { "total": 1, "passed": 0, "failed": 1, "skipped": 0, "missing": 0 }
+{
+  "id": "REQ_FAILING_TEST",
+  "lifecycle_state": "effective",
+  "completed": false,
+  "implementations": 2,
+  "implementation_type": "in-code",
+  "automated_tests": {
+    "total": 1, "passed": 0, "failed": 1,
+    "skipped": 0, "missing": 0, "not_applicable": false
+  },
+  "manual_tests": {
+    "total": 0, "passed": 0, "failed": 0,
+    "skipped": 0, "missing": 0, "not_applicable": true
   }
+}
 ----
 
 == What you get
@@ -174,7 +182,7 @@ Record the results of verification that cannot be automated, next to the automat
 [.card]
 ****
 .Open source
-Every component is MIT licensed and developed in the open.
+Developed in the open. Components are MIT licensed; reqstool-ai is Apache 2.0.
 ****
 --
 
@@ -183,7 +191,7 @@ Every component is MIT licensed and developed in the open.
 
 reqstool started at LFV, Sweden's air navigation service provider, where software supports air traffic and every requirement has to be shown to be built and tested. It is now open source, for any team that has to prove the same.
 
-xref:background.adoc[Read the background]
+xref:about.adoc[Read more about reqstool]
 
 == The ecosystem
 
@@ -259,7 +267,7 @@ A complete working example with Maven and Gradle.
 [.alt]
 == Try it in five minutes
 
-Run reqstool against the demo project. One of its tests fails on purpose, so you see an incomplete requirement.
+Run reqstool against the demo project. One of its tests fails on purpose, so you see an incomplete requirement. You need Python 3.13 or later, JDK 21 or later, Maven and network access.
 
 [source,bash]
 ----
@@ -270,4 +278,4 @@ cd reqstool-demo
 reqstool status local -p docs/reqstool
 ----
 
-Verified with reqstool 1.1.0. Continue with xref:getting-started.adoc[Getting started] for Java, Python and TypeScript projects, or read xref:overview.adoc[how reqstool works].
+Verified with reqstool 1.1. Continue with xref:getting-started.adoc[Getting started] for Java, Python and TypeScript projects, or read xref:overview.adoc[how reqstool works].

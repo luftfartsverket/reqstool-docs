@@ -267,3 +267,11 @@
 [data-theme="dark"] .home .hljs-bullet {
   color: var(--fg-muted);
 }
+
+.home .strip a {
+  color: var(--fg-muted);
+}
+
+.home .strip a:hover {
+  color: var(--link);
+}
