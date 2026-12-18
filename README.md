@@ -58,3 +58,5 @@ MIT License.
 ## UI bundle
 
 The default Antora UI is vendored as `ui/ui-bundle.zip` (no snapshot builds), with our overrides in `supplemental-ui/`. The `Update UI bundle` workflow runs monthly and opens a PR when the upstream stable bundle differs.
+
+PRs opened with the default `GITHUB_TOKEN` do not trigger CI. To get CI on the update PR, add a repository secret `UI_BUNDLE_PR_TOKEN` (a fine-grained PAT or GitHub App token with contents and pull-requests write); the workflow falls back to `GITHUB_TOKEN`, in which case close and reopen the PR to run checks.

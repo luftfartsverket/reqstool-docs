@@ -520,3 +520,19 @@ footer.footer {
 [data-theme="dark"] .hljs-builtin-name {
   color: #4fc3f7;
 }
+
+.doc kbd,
+kbd {
+  background: var(--bg-subtle);
+  color: var(--fg);
+  border-color: var(--border);
+  box-shadow: 0 1px 0 var(--border);
+}
+
+[data-theme="dark"] .doc .imageblock .content img[src$=".svg"],
+[data-theme="dark"] .doc .imageblock .content svg,
+[data-theme="dark"] .doc .imageblock .content object {
+  background: #fff;
+  border-radius: 8px;
+  padding: 0.75rem;
+}
