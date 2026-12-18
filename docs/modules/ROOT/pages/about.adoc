@@ -1,4 +1,5 @@
 = About
+:page-aliases: background.adoc
 
 reqstool lets you define requirements, say _where a requirement is implemented_ and show whether _the tests for it have passed or failed_.
 
