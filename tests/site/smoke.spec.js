@@ -69,7 +69,7 @@ for (const scheme of ["light", "dark"]) {
     await page.evaluate((theme) => {
       document.documentElement.dataset.theme = theme;
     }, scheme);
-    const results = await new AxeBuilder({ page }).withRules(["color-contrast"]).exclude(".edit-this-page").analyze();
+    const results = await new AxeBuilder({ page }).withRules(["color-contrast"]).analyze();
     expect(
       results.violations.flatMap((violation) => violation.nodes.map((node) => node.target.join(" "))),
     ).toEqual([]);
