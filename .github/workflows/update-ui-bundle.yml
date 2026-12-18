@@ -1,0 +1,81 @@
+name: Update UI bundle
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 1 * *"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  BUNDLE_URL: https://gitlab.com/antora/antora-ui-default/-/jobs/artifacts/HEAD/raw/build/ui-bundle.zip?job=bundle-stable
+  BRANCH: chore/update-ui-bundle
+
+concurrency:
+  group: update-ui-bundle
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+          token: ${{ secrets.UI_BUNDLE_PR_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Download latest stable bundle
+        run: curl -fsSL -o "$RUNNER_TEMP/ui-bundle.zip" "$BUNDLE_URL"
+
+      - name: Compare with vendored bundle
+        id: diff
+        run: |
+          mkdir "$RUNNER_TEMP/new" "$RUNNER_TEMP/old"
+          unzip -q "$RUNNER_TEMP/ui-bundle.zip" -d "$RUNNER_TEMP/new"
+          unzip -q ui/ui-bundle.zip -d "$RUNNER_TEMP/old"
+          if diff -rq "$RUNNER_TEMP/old" "$RUNNER_TEMP/new" > "$RUNNER_TEMP/ui.diff"; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Record upstream provenance
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          {
+            echo "Monthly refresh of the vendored default UI bundle (\`ui/ui-bundle.zip\`)."
+            echo
+            echo "- Source: ${BUNDLE_URL%%\?*}"
+            echo "- Upstream HEAD when downloaded: $(curl -fsSL 'https://gitlab.com/api/v4/projects/antora%2Fantora-ui-default/repository/commits/HEAD' | jq -r '.id + " (" + .title + ")"')"
+            echo "- SHA-256 of the new bundle: \`$(sha256sum "$RUNNER_TEMP/ui-bundle.zip" | cut -d' ' -f1)\`"
+            echo
+            echo "Files that differ after unzipping:"
+            echo
+            echo '```'
+            cat "$RUNNER_TEMP/ui.diff"
+            echo '```'
+            echo
+            echo "Review the rendered site before merging."
+          } > "$RUNNER_TEMP/pr-body.md"
+
+      - name: Open pull request
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.UI_BUNDLE_PR_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          cp "$RUNNER_TEMP/ui-bundle.zip" ui/ui-bundle.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add ui/ui-bundle.zip
+          git commit -m "chore: update antora-ui-default bundle"
+          git push --force origin "$BRANCH"
+          if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+            gh pr create --head "$BRANCH" --base main \
+              --title "chore: update antora-ui-default bundle" \
+              --body-file "$RUNNER_TEMP/pr-body.md"
+          else
+            gh pr edit "$BRANCH" --body-file "$RUNNER_TEMP/pr-body.md"
+          fi

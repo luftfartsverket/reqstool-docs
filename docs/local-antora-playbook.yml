@@ -1,6 +1,10 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/asciidoctor/asciidoctor-intellij-plugin/main/src/main/resources/jsonSchemas/antoraPlaybookSchema.json
 # For local development only. Published site: https://reqstool.github.io
 
+antora:
+  extensions:
+    - require: '@antora/lunr-extension'
+
 runtime:
   cache_dir: ../.cache/antora
 
@@ -60,6 +64,6 @@ asciidoc:
 
 ui:
   bundle:
-    url: ./../.cache/antora/ui-bundle.zip
+    url: ./../ui/ui-bundle.zip
     snapshot: false
   supplemental_files: ./../supplemental-ui
