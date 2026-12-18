@@ -117,3 +117,7 @@ fabric.properties
 .cache/
 node_modules/
 docs/build/
+
+# Playwright
+test-results/
+playwright-report/

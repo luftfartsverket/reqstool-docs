@@ -3,11 +3,17 @@
   "scripts": {
     "build": "antora docs/antora-playbook.yml",
     "build:local": "antora docs/local-antora-playbook.yml",
-    "preview": "npx http-server docs/build/site -o"
+    "preview": "http-server docs/build/site -o",
+    "test:site": "playwright test"
   },
   "dependencies": {
     "@antora/lunr-extension": "1.0.0-alpha.13",
     "antora": "3.2.3",
     "asciidoctor-kroki": "0.19.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "http-server": "14.1.1"
   }
 }

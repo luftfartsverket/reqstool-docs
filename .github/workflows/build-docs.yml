@@ -1,0 +1,13 @@
+name: Build Docs
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-site:
+    uses: reqstool/.github/.github/workflows/common-test-docs-site.yml@98291da0facf18c317b452b4eec524c0652b410e # 1.4.0
+    with:
+      site-ref: ${{ github.sha }}
