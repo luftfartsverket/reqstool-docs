@@ -14,7 +14,7 @@ function findOverflowing() {
   for (const element of document.body.querySelectorAll("*")) {
     const box = element.getBoundingClientRect();
     if (box.width === 0 || box.height === 0) continue;
-    if (box.right > viewport + 1 && !scrolls(element)) {
+    if ((box.right > viewport + 1 || box.left < -1) && !scrolls(element)) {
       offenders.push(`${element.tagName.toLowerCase()}.${element.className}`.slice(0, 80));
     }
   }
@@ -41,6 +41,22 @@ test("the overflow check flags a wide element", async ({ page }) => {
   });
   const offenders = await page.evaluate(findOverflowing);
   expect(offenders.join()).toContain("injected-wide");
+});
+
+test("the overflow check flags an element clipped at the left edge", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto("/");
+  await page.evaluate(() => {
+    const clipped = document.createElement("div");
+    clipped.style.position = "relative";
+    clipped.style.left = "-20px";
+    clipped.style.width = "100px";
+    clipped.style.height = "10px";
+    clipped.className = "injected-left";
+    document.body.appendChild(clipped);
+  });
+  const offenders = await page.evaluate(findOverflowing);
+  expect(offenders.join()).toContain("injected-left");
 });
 
 test("home has nothing wider than the viewport at 375 px", async ({ page }) => {
