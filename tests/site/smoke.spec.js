@@ -1,4 +1,25 @@
 const { test, expect } = require("@playwright/test");
+const AxeBuilder = require("@axe-core/playwright").default;
+
+function findOverflowing() {
+  const viewport = document.documentElement.clientWidth;
+  const scrolls = (element) => {
+    for (let node = element.parentElement; node && node !== document.body; node = node.parentElement) {
+      const overflowX = getComputedStyle(node).overflowX;
+      if (overflowX === "auto" || overflowX === "scroll") return true;
+    }
+    return false;
+  };
+  const offenders = [];
+  for (const element of document.body.querySelectorAll("*")) {
+    const box = element.getBoundingClientRect();
+    if (box.width === 0 || box.height === 0) continue;
+    if (box.right > viewport + 1 && !scrolls(element)) {
+      offenders.push(`${element.tagName.toLowerCase()}.${element.className}`.slice(0, 80));
+    }
+  }
+  return offenders;
+}
 
 test("home renders", async ({ page }, testInfo) => {
   const response = await page.goto("/");
@@ -8,12 +29,52 @@ test("home renders", async ({ page }, testInfo) => {
   await page.screenshot({ path: testInfo.outputPath("home.png"), fullPage: true });
 });
 
-test("home has no horizontal scroll at 375 px", async ({ page }) => {
+test("the overflow check flags a wide element", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto("/");
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-  expect(overflow).toBeLessThanOrEqual(0);
+  await page.evaluate(() => {
+    const wide = document.createElement("div");
+    wide.style.width = "2000px";
+    wide.style.height = "10px";
+    wide.className = "injected-wide";
+    document.body.appendChild(wide);
+  });
+  const offenders = await page.evaluate(findOverflowing);
+  expect(offenders.join()).toContain("injected-wide");
 });
+
+test("home has nothing wider than the viewport at 375 px", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto("/");
+  expect(await page.evaluate(findOverflowing)).toEqual([]);
+});
+
+test("home stylesheets and scripts load", async ({ page, request }) => {
+  await page.goto("/");
+  const assets = await page.$$eval("link[rel=stylesheet], script[src]", (nodes) =>
+    nodes.map((node) => node.href || node.src),
+  );
+  expect(assets.some((url) => url.endsWith(".css"))).toBe(true);
+  expect(assets.some((url) => url.endsWith(".js"))).toBe(true);
+  for (const url of assets.filter((url) => url.startsWith("http://127.0.0.1"))) {
+    const response = await request.get(url);
+    expect(response.status(), url).toBe(200);
+  }
+});
+
+for (const scheme of ["light", "dark"]) {
+  test(`home text contrast in ${scheme} mode`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto("/");
+    await page.evaluate((theme) => {
+      document.documentElement.dataset.theme = theme;
+    }, scheme);
+    const results = await new AxeBuilder({ page }).withRules(["color-contrast"]).exclude(".edit-this-page").analyze();
+    expect(
+      results.violations.flatMap((violation) => violation.nodes.map((node) => node.target.join(" "))),
+    ).toEqual([]);
+  });
+}
 
 test("every internal link on home resolves", async ({ page, request, baseURL }) => {
   await page.goto("/");

@@ -11,6 +11,7 @@
     "asciidoctor-kroki": "0.19.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.66.1",
     "http-server": "14.1.1"
   }
