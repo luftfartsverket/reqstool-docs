@@ -1,14 +1,13 @@
 = How reqstool works
+:description: What reqstool does, how requirements, annotations and test results combine, and how to get started.
 
-== What is reqstool?
+reqstool is an open-source toolchain that manages software requirements and links each one to the code that implements it and the tests that verify it.
 
-reqstool is an open-source toolchain for managing software requirements with full traceability to implementation and test results.
-
-* **Define** requirements in YAML files with references between systems and microservices
-* **Annotate** code to link implementations and tests to requirements (Java, Python, TypeScript)
-* **Verify** that every requirement is implemented, tested, and passing
-* **Report** with generated AsciiDoc/PDF reports for auditors and stakeholders
-* **Export** data in JSON format for custom tooling and integrations
+* *Define* requirements in YAML files, with references between systems and microservices.
+* *Annotate* code to link implementations and tests to requirements (Java, Python, TypeScript).
+* *Verify* that every requirement is implemented, tested and passing.
+* *Report* in AsciiDoc or Markdown for auditors and stakeholders.
+* *Export* data as JSON or SQLite for custom tooling and integrations.
 
 == How it works
 
@@ -17,38 +16,24 @@ reqstool is an open-source toolchain for managing software requirements with ful
 graph LR
     A["Requirements (YAML)"] --> D["reqstool"]
     B["Annotations (@Requirements, @SVCs)"] --> D
-    C["Test Results (JUnit XML)"] --> D
+    C["Test results (JUnit XML)"] --> D
     D --> E["Status (console)"]
     D --> F["Report (AsciiDoc, Markdown)"]
     D --> G["Export (JSON)"]
 ....
 
-== Ecosystem
+The `status` command prints the verdict for every requirement. It exits with 0 by default. With `--check-all-reqs-met` it exits with 200 when any requirement is incomplete, so you can use it as a gate before a deployment.
+
+== Components
 
 See xref:components.adoc[Components] for every library, plugin and tool.
 
 == Quick start
 
-. Install the CLI: `pipx install reqstool`
-. Define requirements in `docs/reqstool/requirements.yml`
-. Annotate your code with `@Requirements` and `@SVCs`
-. Add a build plugin for your ecosystem (xref:reqstool-java-maven-plugin::index.adoc[Maven], xref:reqstool-java-gradle-plugin::index.adoc[Gradle], xref:reqstool-python-hatch-plugin::index.adoc[Hatch], or xref:reqstool-python-poetry-plugin::index.adoc[Poetry])
-. Run `reqstool status local -p docs/reqstool`
+. Install the CLI: `pipx install reqstool`.
+. Define requirements in `docs/reqstool/requirements.yml`.
+. Annotate your code with `@Requirements` and `@SVCs`.
+. Add a build plugin for your ecosystem: xref:reqstool-java-maven-plugin::index.adoc[Maven], xref:reqstool-java-gradle-plugin::index.adoc[Gradle], xref:reqstool-python-hatch-plugin::index.adoc[Hatch] or xref:reqstool-python-poetry-plugin::index.adoc[Poetry]. For TypeScript, use xref:reqstool-typescript-tags::index.adoc[TypeScript tags].
+. Run `reqstool status local -p docs/reqstool`.
 
-See xref:getting-started.adoc[Getting Started] for detailed instructions per language.
-
-== License
-
-All reqstool components are licensed under the https://opensource.org/license/mit/[MIT License] unless otherwise noted.
-
-== Details
-
-reqstool is a tool for managing requirements with related software verification cases (aka tests) and verification results (test results).
-
-* Requirements are defined in YAML files and can reference each other (depending on the variant, different data will be parsed).
-* Annotations are then used in code to specify where a requirement is implemented as well as tested.
-
-With this information and the actual test results (e.g. JUnit) use reqstool to:
-
-* Generate a report (AsciiDoc, which can be transformed into e.g. PDF) listing all requirements, where that requirement is implemented and tested, and whether the tests passed/failed. This report can be used e.g. with auditors ("Yes, we track this requirement, it's implemented (here) and it has been tested with a pass (here).")
-* Status the software, i.e. get a list of all requirements, their status on implementation and tests. reqstool will exit with a status code equal to the number of requirements that have not been implemented and tested with a pass. Hence, it can be used in a pipeline as a gate for deployment to production.
+See xref:getting-started.adoc[Getting started] for the steps per language.

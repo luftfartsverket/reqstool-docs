@@ -1,10 +1,11 @@
-= Getting Started
+= Getting started
+:description: Run reqstool on the demo project, add it to a Java, Python or TypeScript project, or connect an AI agent or editor.
 
 Pick the path that fits you.
 
 [cols="1,3"]
 |===
-| <<tour>> | See reqstool work on a finished example, in five minutes
+| <<tour>> | See reqstool work on a finished example
 | <<your-project>> | Add reqstool to a Java, Python or TypeScript project
 | <<ai-agent>> | Let an AI agent set up and query reqstool
 | <<editor>> | Get hover and diagnostics for requirements in your editor
@@ -13,7 +14,9 @@ Pick the path that fits you.
 [[tour]]
 == Five-minute tour
 
-Run the CLI against the xref:reqstool-demo::index.adoc[Demo Project], which has requirements, SVCs, annotations and test results.
+Run the CLI against the xref:reqstool-demo::index.adoc[demo project], which has requirements, SVCs, annotations and test results.
+
+You need Python 3.13 or later, pipx and JDK 25 or later. The Maven wrapper in the demo downloads Maven.
 
 [source,bash]
 ----
@@ -25,30 +28,167 @@ reqstool status local -p docs/reqstool
 reqstool report --format asciidoc local -p docs/reqstool
 ----
 
+One demo test fails on purpose, so `./mvnw verify` prints a test failure and still builds the reqstool artifact. `reqstool status` then lists one complete and five incomplete requirements:
+
+[source,text]
+----
+Requirements status · reqstool-demo
+
+COMPLETE (1)
+  REQ_PASS            reqstool-demo
+
+INCOMPLETE (5)
+  REQ_MANUAL_FAIL     reqstool-demo  manual verification failed
+  REQ_NOT_IMPLEMENTED  reqstool-demo  not implemented
+  REQ_FAILING_TEST    reqstool-demo  automated test failed (0/1 passed)
+  REQ_SKIPPED_TEST    reqstool-demo  incomplete
+  REQ_MISSING_TEST    reqstool-demo  automated test missing
+1/6 complete · 5 incomplete · FAIL
+----
+
+`reqstool status` exits with 0 by default. To fail a pipeline when a requirement is incomplete, add `--check-all-reqs-met` before the location. The command then exits with 200:
+
+[source,bash]
+----
+reqstool status --check-all-reqs-met local -p docs/reqstool
+----
+
 [[your-project]]
 == Your project
 
-Install the CLI once: `pipx install reqstool`. Then follow your language.
+Install the CLI once with `pipx install reqstool`. Every project needs the same three things:
+
+. A dataset in `docs/reqstool` with your requirements and verification cases.
+. Annotations in your code that link implementations and tests to them.
+. A `reqstool_config.yml` that tells reqstool where the build wrote the annotations and the JUnit XML test results.
+
+=== Write the dataset
+
+Create `docs/reqstool/requirements.yml`:
+
+.docs/reqstool/requirements.yml
+[source,yaml]
+----
+metadata:
+  urn: my-project
+  title: My project requirements
+
+requirements:
+  - id: REQ_001
+    title: Hello function
+    significance: shall
+    description: The hello function shall return "hello".
+    categories: ["functional-suitability"]
+    revision: "0.1.0"
+----
+
+Create `docs/reqstool/software_verification_cases.yml`:
+
+.docs/reqstool/software_verification_cases.yml
+[source,yaml]
+----
+cases:
+  - id: SVC_001
+    requirement_ids: ["REQ_001"]
+    title: Hello function returns hello
+    verification: automated-test
+    revision: "0.1.0"
+----
+
+See xref:data.adoc[Data] and xref:files-and-directories.adoc[Files and directories] for every field.
 
 === Java
 
-. Add the xref:reqstool-java-annotations::index.adoc[Java Annotations] dependency
-. Annotate implementations with `@Requirements("REQ_001")` and tests with `@SVCs("SVC_001")`
-. Add the xref:reqstool-java-maven-plugin::index.adoc[Maven Plugin] or xref:reqstool-java-gradle-plugin::index.adoc[Gradle Plugin] to your build
-. Build; the plugin assembles a ZIP with requirements, annotations and test results
-. Run `reqstool status local -p docs/reqstool`
+. Add the xref:reqstool-java-annotations::index.adoc[Java annotations] dependency.
+. Annotate implementations with `@Requirements("REQ_001")` and tests with `@SVCs("SVC_001")`.
+. Add the xref:reqstool-java-maven-plugin::index.adoc[Maven plugin] or the xref:reqstool-java-gradle-plugin::index.adoc[Gradle plugin] to your build.
+. Build. The plugin writes the combined `annotations.yml` and a ZIP with the dataset, annotations and test results.
+. Create `docs/reqstool/reqstool_config.yml` with the paths the build produced. For Maven:
++
+.docs/reqstool/reqstool_config.yml
+[source,yaml]
+----
+resources:
+  annotations: ../../target/reqstool/annotations.yml
+  test_results:
+    - ../../target/surefire-reports/**/*.xml
+    - ../../target/failsafe-reports/**/*.xml
+----
+. Run `reqstool status local -p docs/reqstool`.
+
+The demo project from the tour is a complete example. Its `docs/reqstool/reqstool_config.yml` has these paths.
 
 === Python
 
-. Add `reqstool-python-decorators` as a dependency
-. Decorate implementations with `@Requirements("REQ_001")` and tests with `@SVCs("SVC_001")`
-. Add the xref:reqstool-python-hatch-plugin::index.adoc[Hatch Plugin] or xref:reqstool-python-poetry-plugin::index.adoc[Poetry Plugin] to your build
-. Run `reqstool status local -p docs/reqstool`
+You need Python 3.13 or later and https://hatch.pypa.io/[Hatch].
+
+. Add the build hook and the decorators to `pyproject.toml`:
++
+[source,toml]
+----
+[project]
+dependencies = ["reqstool-python-decorators"]
+
+[tool.hatch.build.hooks.reqstool]
+dependencies = ["reqstool-python-hatch-plugin"]
+sources = ["src", "tests"]
+test_results = ["build/junit.xml"]
+dataset_directory = "docs/reqstool"
+output_directory = "build/reqstool"
+----
+. Decorate implementations and tests:
++
+[source,python]
+----
+from reqstool_python_decorators.decorators.decorators import Requirements
+
+
+@Requirements("REQ_001")
+def hello():
+    return "hello"
+----
++
+[source,python]
+----
+from reqstool_python_decorators.decorators.decorators import SVCs
+
+from my_project.main import hello
+
+
+@SVCs("SVC_001")
+def test_hello():
+    assert hello() == "hello"
+----
+. Run the tests with JUnit output, then build. The hook writes `build/reqstool/annotations.yml`:
++
+[source,bash]
+----
+pytest --junitxml=build/junit.xml
+hatch build
+----
+. Create `docs/reqstool/reqstool_config.yml`:
++
+.docs/reqstool/reqstool_config.yml
+[source,yaml]
+----
+resources:
+  annotations: ../../build/reqstool/annotations.yml
+  test_results:
+    - ../../build/junit.xml
+----
+. Run `reqstool status local -p docs/reqstool`.
+
+To use Poetry instead of Hatch, see the xref:reqstool-python-poetry-plugin::index.adoc[Poetry plugin].
 
 === TypeScript
 
-. Add `@reqstool/reqstool-typescript-tags` as a dev dependency
-. Tag your code with JSDoc:
+. Add `@reqstool/reqstool-typescript-tags` as a dev dependency:
++
+[source,bash]
+----
+npm install --save-dev @reqstool/reqstool-typescript-tags
+----
+. Tag your code with JSDoc on functions:
 +
 [source,typescript]
 ----
@@ -56,19 +196,72 @@ Install the CLI once: `pipx install reqstool`. Then follow your language.
  * @Requirements REQ_001
  */
 export function hello(): string {
-    return 'hello'
+  return 'hello'
 }
 ----
-. Generate the annotations: `reqstool-typescript-tags tags --inputs src,tests --output docs/reqstool/annotations.yml`
-. Run `reqstool status local -p docs/reqstool`
++
+[source,typescript]
+----
+import { expect, it } from 'vitest'
+import { hello } from '../src/hello'
+
+/**
+ * @SVCs SVC_001
+ */
+function testHello(): void {
+  expect(hello()).toBe('hello')
+}
+
+it('testHello', testHello)
+----
+. Generate the annotations:
++
+[source,bash]
+----
+npx reqstool-typescript-tags tags --inputs src,tests --output docs/reqstool/annotations.yml
+----
+. Write JUnit XML from your test runner. reqstool matches a test result to an annotation by `<classname>.<name>`. The annotation name is the file name without `.test.ts` followed by the function name, such as `hello.testHello`. With Vitest, set the JUnit `classname` to the file name without its extension:
++
+.vitest.config.ts
+[source,typescript]
+----
+import { basename } from 'node:path'
+import { defineConfig } from 'vitest/config'
+
+export default defineConfig({
+  test: {
+    reporters: [
+      'default',
+      [
+        'junit',
+        {
+          outputFile: 'build/test-results/junit.xml',
+          classnameTemplate: ({ filepath }) => basename(filepath).replace(/(\.test|\.spec)?\.tsx?$/, ''),
+        },
+      ],
+    ],
+  },
+})
+----
+. Create `docs/reqstool/reqstool_config.yml`:
++
+.docs/reqstool/reqstool_config.yml
+[source,yaml]
+----
+resources:
+  annotations: annotations.yml
+  test_results:
+    - ../../build/test-results/**/*.xml
+----
+. Run `reqstool status local -p docs/reqstool`.
 
 [[ai-agent]]
 == With an AI agent
 
-. Install the xref:reqstool-ai::index.adoc[reqstool-ai] plugin for Claude Code or GitHub Copilot CLI (see xref:reqstool-ai::installation.adoc[Installation])
-. Run `/reqstool:init` to scaffold the project configuration
-. Let the agent query your requirements through the xref:reqstool-client::mcp.adoc[MCP server]: `reqstool mcp local -p docs/reqstool`
-. Agents and editors can also use the xref:reqstool-client::lsp.adoc[LSP server]: `reqstool lsp`
+. Install the xref:reqstool-ai::index.adoc[reqstool-ai] plugin for Claude Code or GitHub Copilot CLI. See xref:reqstool-ai::installation.adoc[Installation].
+. Run `/reqstool:init` to scaffold the project configuration.
+. Let the agent query your requirements through the xref:reqstool-client::mcp.adoc[MCP server]. Start it with `reqstool mcp local -p docs/reqstool`.
+. Agents and editors can also use the xref:reqstool-client::lsp.adoc[LSP server]. Start it with `reqstool lsp`.
 
 [[editor]]
 == In your editor

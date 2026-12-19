@@ -1,23 +1,52 @@
 = Terminology
+:description: The terms reqstool uses for requirements, verification, annotations, datasets and servers.
 
+[cols="1,3"]
 |===
 | Term | Description
 
-| Requirements
-| The actual requirement the software needs to implement
+| Requirement
+| What the software must do. Defined in `requirements.yml`.
 
-| Software Verification Cases (SVCs)
-| An instruction of a test that can be automated (unit, integration etc) or manual
+| Software verification case (SVC)
+| An instruction for verifying one or more requirements. It is either automated (unit, integration and so on) or manual. Defined in `software_verification_cases.yml`.
 
-| Manual Verification Results (MVRs)
-| Result of a test performed manually
+| Manual verification result (MVR)
+| The result of a verification performed by hand. Defined in `manual_verification_results.yml`.
 
-| Requirement Annotation (requirements_annotations)
-| The annotation used in code to track where a specific requirement is implemented
+| Annotations, decorators and tags
+| The markers you put in code to link an implementation to a requirement (`@Requirements`) and a test to an SVC (`@SVCs`). They are called annotations in Java, decorators in Python and tags in TypeScript.
 
-| Test Annotation (svcs_annotations)
-| The annotation used in tests to specify where an SVC is tested
+| `annotations.yml`
+| The file a build generates from the annotations in your code. It lists which requirements are implemented and which SVCs are tested, and where.
 
-| Requirement Config (reqstool_config)
-| A file where custom paths to the required YAML files can be specified
+| Test results
+| The JUnit XML files your test runner writes. reqstool matches them to SVCs through the annotations.
+
+| `reqstool_config.yml`
+| A file that says where the dataset files, the annotations and the test results are. See xref:files-and-directories.adoc#reqstool_config[reqstool_config.yml].
+
+| Dataset
+| The requirements, SVCs and MVRs of one system, in one directory or artifact.
+
+| reqstool artifact
+| A dataset packaged with its annotations and test results, for example a Maven ZIP, a PyPI source distribution or an npm package.
+
+| URN
+| The unique name of a dataset, set in the `metadata` of `requirements.yml`. IDs from other datasets are written as `urn:id`.
+
+| Variant
+| An optional label in `requirements.yml` that says what kind of dataset it is: `system`, `microservice` or `external`. It does not change how reqstool parses the data.
+
+| Lifecycle
+| The state of a requirement or SVC: `draft`, `effective`, `deprecated` or `obsolete`.
+
+| Significance
+| How binding a requirement is: `shall`, `should` or `may`.
+
+| MCP server
+| `reqstool mcp`. It exposes requirements, SVCs and status as tools to AI agents through the Model Context Protocol.
+
+| LSP server
+| `reqstool lsp`. It gives editors and agents hover information, completion and diagnostics through the Language Server Protocol.
 |===

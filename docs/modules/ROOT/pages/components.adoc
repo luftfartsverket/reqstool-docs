@@ -1,4 +1,5 @@
 = Components
+:description: Every reqstool library, build plugin, server and editor extension, by ecosystem.
 
 == Core
 
@@ -6,9 +7,9 @@
 |===
 | Component | Description | Language | Package
 
-| xref:reqstool-client::index.adoc[Command Line Client]
-| Core CLI tool for generating reports, JSON exports, and status checks
-| Python
+| xref:reqstool-client::index.adoc[Command line client]
+| Status, reports, export, MCP and LSP servers
+| Python 3.13+
 | https://pypi.org/project/reqstool/[PyPI]
 
 |===
@@ -19,17 +20,17 @@
 |===
 | Component | Description | Language | Package
 
-| xref:reqstool-java-annotations::index.adoc[Java Annotations]
+| xref:reqstool-java-annotations::index.adoc[Java annotations]
 | `@Requirements` and `@SVCs` annotations
 | Java 25+
 | https://central.sonatype.com/search?q=io.github.reqstool[Maven Central]
 
-| xref:reqstool-java-maven-plugin::index.adoc[Maven Plugin]
+| xref:reqstool-java-maven-plugin::index.adoc[Maven plugin]
 | Maven build plugin for assembling reqstool ZIP artifacts
 | Java 25+
 | https://central.sonatype.com/search?q=io.github.reqstool[Maven Central]
 
-| xref:reqstool-java-gradle-plugin::index.adoc[Gradle Plugin]
+| xref:reqstool-java-gradle-plugin::index.adoc[Gradle plugin]
 | Gradle build plugin for assembling reqstool ZIP artifacts
 | Java 25+
 | https://plugins.gradle.org/plugin/io.github.reqstool.gradle-plugin[Gradle Plugin Portal]
@@ -42,56 +43,56 @@
 |===
 | Component | Description | Language | Package
 
-| xref:reqstool-python-decorators::index.adoc[Python Decorators]
+| xref:reqstool-python-decorators::index.adoc[Python decorators]
 | `@Requirements` and `@SVCs` decorators for Python
 | Python 3.13+
 | https://pypi.org/project/reqstool-python-decorators/[PyPI]
 
-| xref:reqstool-python-hatch-plugin::index.adoc[Hatch Plugin]
-| Hatch build hook for collecting annotations and test results
-| Python
+| xref:reqstool-python-hatch-plugin::index.adoc[Hatch plugin]
+| Hatch build hook that generates `annotations.yml`
+| Python 3.13+
 | https://pypi.org/project/reqstool-python-hatch-plugin/[PyPI]
 
-| xref:reqstool-python-poetry-plugin::index.adoc[Poetry Plugin]
-| Poetry build plugin for collecting annotations and test results
-| Python
+| xref:reqstool-python-poetry-plugin::index.adoc[Poetry plugin]
+| Poetry build plugin that generates `annotations.yml`
+| Python 3.13+
 | https://pypi.org/project/reqstool-python-poetry-plugin/[PyPI]
 
 |===
 
-== TypeScript / JavaScript
+== TypeScript and JavaScript
 
 [cols="2,3,1,1"]
 |===
 | Component | Description | Language | Package
 
-| xref:reqstool-typescript-tags::index.adoc[TypeScript Tags]
-| Annotation tag processor for TypeScript/JavaScript projects
+| xref:reqstool-typescript-tags::index.adoc[TypeScript tags]
+| `@Requirements` and `@SVCs` JSDoc tags, and the CLI that generates `annotations.yml` from them
 | TypeScript
 | https://www.npmjs.com/package/@reqstool/reqstool-typescript-tags[npm]
 
 |===
 
-== Editor & Tooling
+== Editors and tooling
 
 [cols="2,3,1"]
 |===
 | Component | Description | Language
 
-| https://marketplace.visualstudio.com/items?itemName=reqstool.reqstool[VS Code Extension]
-| Hover information and file watching for reqstool in VS Code
+| https://marketplace.visualstudio.com/items?itemName=reqstool.reqstool[VS Code extension]
+| Requirement hover, go-to-definition, diagnostics and an outline in VS Code
 | TypeScript
 
-| xref:reqstool-client::mcp.adoc[MCP Server]
+| xref:reqstool-client::mcp.adoc[MCP server]
 | Requirements, SVCs and traceability status as tools for AI agents (`reqstool mcp`, part of the CLI)
 | Python
 
-| xref:reqstool-client::lsp.adoc[LSP Server]
+| xref:reqstool-client::lsp.adoc[LSP server]
 | Hover, completion, go-to-definition and diagnostics for editors and agents (`reqstool lsp`, part of the CLI)
 | Python
 
-| xref:reqstool-ai::index.adoc[AI Agent Plugin]
-| Skills for requirements traceability in Claude Code and GitHub Copilot CLI
+| xref:reqstool-ai::index.adoc[AI agent plugin]
+| Skills and commands for requirements traceability in Claude Code and GitHub Copilot CLI
 | Markdown
 
 |===
@@ -102,7 +103,7 @@
 |===
 | Component | Description | Language
 
-| xref:reqstool-demo::index.adoc[Demo Project]
+| xref:reqstool-demo::index.adoc[Demo project]
 | Complete working example with Maven and Gradle builds
 | Java
 
