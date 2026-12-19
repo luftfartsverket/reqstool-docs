@@ -94,13 +94,13 @@ void shouldReturnGreetingWithName()
 ----
 ****
 
-[.card]
+[.card.wide]
 ****
 .3. Build and check
 reqstool reads the requirements, the annotations and the JUnit results, and reports what is done. With `--check-all-reqs-met` the exit code fails your pipeline while a requirement is not met.
 
 .reqstool status --check-all-reqs-met, abridged
-[source,text]
+[source,text,role=wrap]
 ----
 COMPLETE (1)
   REQ_PASS            reqstool-demo
@@ -116,7 +116,7 @@ INCOMPLETE (5)
 reqstool reports at the level of detail you ask for. `compact` is one line, `normal` is the default, `verbose` adds a table of counts, and `extra-verbose` lists the implementations and tests behind each requirement. `--incomplete` shows only what is left, and `--format json` is for scripts.
 
 .reqstool status --verbosity verbose (colours not shown)
-[source,text]
+[source,text,role=fit]
 ----
                                       REQUIREMENTS: 6
 ╔═══════════════╤═════════════════════╤════════════════╤═════════════════╤════════════════╗

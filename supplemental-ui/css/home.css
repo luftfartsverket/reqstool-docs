@@ -141,8 +141,18 @@
   grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
 }
 
-.home .cards.steps {
-  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+.home .cards.steps > .content {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.home .cards.steps .card.wide {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 720px) {
+  .home .cards.steps > .content {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .home .card {
@@ -209,6 +219,19 @@
   line-height: 1.5;
 }
 
+.home .listingblock.fit {
+  container-type: inline-size;
+}
+
+.home .listingblock.fit pre {
+  font-size: clamp(0.7rem, calc((100cqw - 2.2rem) / 57), 0.85rem);
+}
+
+.home .listingblock.wrap pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .home pre code {
   background: none;
   padding: 0;
@@ -245,10 +268,6 @@
 
   .home .sect1 {
     padding-block: 3rem;
-  }
-
-  .home .cards.steps {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 

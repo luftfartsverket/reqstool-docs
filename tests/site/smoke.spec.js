@@ -197,3 +197,48 @@ test("home calls the plugin reqstool AI", async ({ page }) => {
   expect(text).toContain("reqstool AI");
   expect(text).not.toContain("reqstool-ai");
 });
+
+const viewports = { desktop: 1280, tablet: 768, phone: 375 };
+
+for (const [name, width] of Object.entries(viewports)) {
+  test(`build and check card sits below the two step cards at ${name} width`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const boxes = await page.$$eval(".home .cards.steps .card", (cards) =>
+      cards.map((card) => {
+        const { left, right, top, bottom } = card.getBoundingClientRect();
+        return { left, right, top, bottom };
+      }),
+    );
+    expect(boxes).toHaveLength(3);
+    const [first, second, third] = boxes;
+    expect(third.top).toBeGreaterThanOrEqual(Math.max(first.bottom, second.bottom));
+    if (width >= 768) {
+      expect(second.top).toBeCloseTo(first.top, 0);
+      expect(third.right - third.left).toBeGreaterThan((first.right - first.left) * 1.9);
+    }
+    expect(third.left).toBeLessThanOrEqual(first.left + 1);
+    expect(third.right).toBeGreaterThanOrEqual(Math.max(first.right, second.right) - 1);
+  });
+
+  test(`status output in the build and check card is readable at ${name} width`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const metrics = await page.evaluate(() => {
+      const measure = (pre) => ({
+        clientWidth: pre.clientWidth,
+        scrollWidth: pre.scrollWidth,
+        fontSize: parseFloat(getComputedStyle(pre).fontSize),
+      });
+      const card = [...document.querySelectorAll(".home .card")].find((c) => /Build and check/.test(c.textContent));
+      const verbose = [...document.querySelectorAll(".home .listingblock")].find((b) => /verbosity verbose/.test(b.textContent));
+      return { card: measure(card.querySelector("pre")), verbose: measure(verbose.querySelector("pre")) };
+    });
+    expect(metrics.card.scrollWidth).toBeLessThanOrEqual(metrics.card.clientWidth + 1);
+    expect(metrics.card.fontSize).toBeGreaterThanOrEqual(11);
+    expect(metrics.verbose.fontSize).toBeGreaterThanOrEqual(11);
+    if (width >= 768) {
+      expect(metrics.verbose.scrollWidth).toBeLessThanOrEqual(metrics.verbose.clientWidth + 1);
+    }
+  });
+}
