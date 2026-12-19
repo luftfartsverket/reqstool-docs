@@ -420,3 +420,23 @@
 .home .sect2 > .sectionbody > .ulist strong {
   color: var(--fg);
 }
+
+.home .cards.tiles .card {
+  position: relative;
+}
+
+.home .cards.tiles .card .title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.home .cards.tiles .card:focus-within {
+  outline: 2px solid var(--brand-green);
+  outline-offset: 2px;
+}
+
+.home .cards.tiles .card .title a:focus-visible {
+  outline: none;
+}

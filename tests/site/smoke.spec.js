@@ -179,7 +179,7 @@ test("clicking anywhere on an ecosystem card follows its link", async ({ page })
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto("/");
   const card = page.locator(".home .cards.tiles .card", { has: page.locator(".title", { hasText: /^Gradle plugin$/ }) });
-  await card.locator("p").click();
+  await card.click({ position: { x: 20, y: 60 } });
   await page.waitForURL(/reqstool-java-gradle-plugin/);
 });
 

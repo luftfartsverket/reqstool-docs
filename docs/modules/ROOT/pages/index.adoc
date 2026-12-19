@@ -166,10 +166,10 @@ The https://github.com/reqstool/reqstool-vscode[VS Code extension] and the LSP s
 
 [.card]
 ****
-.reqstool-ai plugin
-Slash commands and skills for Claude Code and GitHub Copilot CLI that add requirements, tag code and check status the way your project does.
+.reqstool AI
+Skills, slash commands and plugins for Claude Code and GitHub Copilot CLI that add requirements, tag code and check status the way your project does.
 
-xref:reqstool-ai::index.adoc[reqstool-ai documentation]
+xref:reqstool-ai::index.adoc[reqstool AI documentation]
 ****
 --
 
@@ -212,13 +212,13 @@ Pick the group for your language. Each one lists what goes in your code and what
 --
 [.card]
 ****
-.xref:reqstool-client::index.adoc[Command line client]
+.https://github.com/reqstool/reqstool-client[Command line client]
 Status, reports and export, plus the MCP and LSP servers. Python.
 ****
 
 [.card]
 ****
-.xref:reqstool-demo::index.adoc[Demo project]
+.https://github.com/reqstool/reqstool-demo[Demo project]
 A complete working example with Maven and Gradle.
 ****
 --
@@ -232,19 +232,19 @@ A complete working example with Maven and Gradle.
 --
 [.card]
 ****
-.xref:reqstool-java-annotations::index.adoc[Java annotations]
+.https://github.com/reqstool/reqstool-java-annotations[Java annotations]
 `@Requirements` and `@SVCs` for Java.
 ****
 
 [.card]
 ****
-.xref:reqstool-java-maven-plugin::index.adoc[Maven plugin]
+.https://github.com/reqstool/reqstool-java-maven-plugin[Maven plugin]
 Assembles the reqstool artifact in your Maven build.
 ****
 
 [.card]
 ****
-.xref:reqstool-java-gradle-plugin::index.adoc[Gradle plugin]
+.https://github.com/reqstool/reqstool-java-gradle-plugin[Gradle plugin]
 Assembles the reqstool artifact in your Gradle build.
 ****
 --
@@ -258,19 +258,19 @@ Assembles the reqstool artifact in your Gradle build.
 --
 [.card]
 ****
-.xref:reqstool-python-decorators::index.adoc[Python decorators]
+.https://github.com/reqstool/reqstool-python-decorators[Python decorators]
 `@Requirements` and `@SVCs` for Python.
 ****
 
 [.card]
 ****
-.xref:reqstool-python-hatch-plugin::index.adoc[Hatch plugin]
+.https://github.com/reqstool/reqstool-python-hatch-plugin[Hatch plugin]
 Build hook for Python projects using Hatch.
 ****
 
 [.card]
 ****
-.xref:reqstool-python-poetry-plugin::index.adoc[Poetry plugin]
+.https://github.com/reqstool/reqstool-python-poetry-plugin[Poetry plugin]
 Build plugin for Python projects using Poetry.
 ****
 --
@@ -284,7 +284,7 @@ Build plugin for Python projects using Poetry.
 --
 [.card]
 ****
-.xref:reqstool-typescript-tags::index.adoc[TypeScript tags]
+.https://github.com/reqstool/reqstool-typescript-tags[TypeScript tags]
 `@Requirements` and `@SVCs` for TypeScript and JavaScript.
 ****
 --
@@ -313,8 +313,8 @@ Requirement details in the editor.
 
 [.card]
 ****
-.xref:reqstool-ai::index.adoc[reqstool-ai]
-Plugin for Claude Code and GitHub Copilot CLI.
+.https://github.com/reqstool/reqstool-ai[reqstool AI]
+Skills and plugins for Claude Code and GitHub Copilot CLI.
 ****
 --
 
