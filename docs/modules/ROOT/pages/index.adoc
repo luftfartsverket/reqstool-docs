@@ -204,7 +204,7 @@ xref:about.adoc[Read more about reqstool]
 [#ecosystem.alt]
 == The ecosystem
 
-Pick the group for your language. Each one has the annotations for your code and the plugins for your build.
+Pick the group for your language. Each one lists what goes in your code and what goes in your build.
 
 === Core
 
@@ -225,7 +225,8 @@ A complete working example with Maven and Gradle.
 
 === Java
 
-Annotations, with build plugins for Maven and Gradle.
+* *In your code:* annotations
+* *In your build:* Maven plugin or Gradle plugin
 
 [.cards.tiles]
 --
@@ -250,7 +251,8 @@ Assembles the reqstool artifact in your Gradle build.
 
 === Python
 
-Decorators, with build plugins for Hatch and Poetry.
+* *In your code:* decorators
+* *In your build:* Hatch plugin or Poetry plugin
 
 [.cards.tiles]
 --
@@ -275,7 +277,8 @@ Build plugin for Python projects using Poetry.
 
 === TypeScript
 
-Tags for TypeScript and JavaScript, run as a command line tool from your build.
+* *In your code:* tags, for TypeScript and JavaScript
+* *In your build:* no plugin, run the tags tool as a command line step
 
 [.cards.tiles]
 --

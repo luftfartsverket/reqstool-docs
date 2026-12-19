@@ -402,3 +402,21 @@
 .home .sect1 > .sectionbody > .openblock + .paragraph {
   margin-top: 2rem;
 }
+
+.home .sect2 > .sectionbody > .ulist ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.25rem;
+  color: var(--fg-muted);
+}
+
+.home .sect2 > .sectionbody > .ulist li {
+  margin: 0;
+}
+
+.home .sect2 > .sectionbody > .ulist p {
+  margin: 0;
+}
+
+.home .sect2 > .sectionbody > .ulist strong {
+  color: var(--fg);
+}
