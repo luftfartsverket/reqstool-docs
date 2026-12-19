@@ -1,59 +1,76 @@
-= Standard Files and Directory Sets
+= Files and directories
+:description: The files reqstool reads, what each field means and how reqstool_config.yml locates them.
 
-All files have a JSON Schema: https://github.com/reqstool/reqstool-client/tree/main/src/reqstool/resources/schemas/v1
+Every file has a JSON Schema in the https://github.com/reqstool/reqstool-client/tree/main/src/reqstool/resources/schemas/v1[reqstool client repository]. For examples, see:
 
-For examples see:
-
-* https://github.com/reqstool/reqstool-demo/tree/main/docs/reqstool[reqstool-demo project]
-* unit tests: https://github.com/reqstool/reqstool-client/tree/main/tests/resources/test_data/data/local[test data]
+* the https://github.com/reqstool/reqstool-demo/tree/main/docs/reqstool[reqstool-demo project]
+* the https://github.com/reqstool/reqstool-client/tree/main/tests/resources/test_data/data/local[test data of the client]
 
 [[reqstool_config]]
-== file: reqstool_config.yml
-Contains file and directory configuration used by `reqstool`.
+== File: reqstool_config.yml
 
-The layout of files and directories for a project depends on the language and build tool. The table below shows the default paths that reqstool uses when only `language` and `build` are specified:
+`reqstool_config.yml` tells reqstool where the files of a dataset are. Place it in the same directory as `requirements.yml`.
 
-[cols="1,1,2,2"]
+Without a `reqstool_config.yml`, reqstool expects `requirements.yml`, `software_verification_cases.yml`, `manual_verification_results.yml` and `annotations.yml` in the directory you pass with `-p`. It reads no test results, because it has no default location for them. This works for a xref:data.adoc#java-artifact-structure[Maven ZIP artifact] or a xref:data.adoc#python-artifact-structure[PyPI package], where the build plugin writes a `reqstool_config.yml` for you. For a project in your working tree, write one.
+
+Paths in the `resources` section are relative to the `reqstool_config.yml`.
+
+[cols="2,1,2,3"]
 |===
-| Language | Build Tool | Static files (requirements, SVCs, MVRs) | Dynamic files (annotations, test results)
+| Key | Type | Default | Description
 
-| Java
-| Maven
-| `./reqstool/`
-| `../../target/` (relative to static files)
+| `language`
+| string
+| none
+| The language of the project: `java`, `python`, `javascript` or `typescript`. It describes the project. reqstool does not use it to find files.
 
-| Java
-| Gradle
-| `./reqstool/`
-| `../../build/` (relative to static files)
+| `build`
+| string
+| none
+| The build tool: `bun`, `gradle`, `hatch`, `maven`, `npm`, `pnpm`, `poetry` or `yarn`. It describes the project. reqstool does not use it to find files.
 
-| Python
-| Hatch
-| `docs/reqstool/`
-| `../../build/` (relative to static files)
+| `resources.requirements`
+| string
+| `requirements.yml`
+| Path to the requirements file.
 
-| Python
-| Poetry
-| `docs/reqstool/`
-| `../../build/` (relative to static files)
+| `resources.software_verification_cases`
+| string
+| `software_verification_cases.yml`
+| Path to the SVC file.
+
+| `resources.manual_verification_results`
+| string
+| `manual_verification_results.yml`
+| Path to the MVR file.
+
+| `resources.annotations`
+| string
+| `annotations.yml`
+| Path to the annotations file that the build generates.
+
+| `resources.test_results`
+| list of strings
+| none
+| Glob patterns for JUnit XML files.
 |===
 
-These defaults are applied by the build plugins. They are configurable -- see each plugin's documentation for details.
+The smallest useful `reqstool_config.yml` for a project built in place points at the generated files:
 
-If no `reqstool_config.yml` file is present, reqstool will expect all files and folders (including dynamic ones) to reside in the path provided to the `-p` argument. This works well with a xref:data.adoc#java-artifact-structure[Maven zip artifact] or xref:data.adoc#python-artifact-structure[PyPI package].
-
-A minimal `reqstool_config.yml` only needs to specify language and build tool:
-
+.docs/reqstool/reqstool_config.yml
 [source,yaml]
 ----
 # yaml-language-server: $schema=https://raw.githubusercontent.com/reqstool/reqstool-client/main/src/reqstool/resources/schemas/v1/reqstool_config.schema.json
 
-language: java
-build: maven
+resources:
+  annotations: ../../build/reqstool/annotations.yml
+  test_results:
+    - ../../build/junit.xml
 ----
 
-Below is an example with custom paths. Paths are relative to the `-p` argument provided when reqstool is run:
+This example also names the language and the build tool, and moves the dataset files into a subdirectory:
 
+.docs/reqstool/reqstool_config.yml
 [source,yaml]
 ----
 # yaml-language-server: $schema=https://raw.githubusercontent.com/reqstool/reqstool-client/main/src/reqstool/resources/schemas/v1/reqstool_config.schema.json
@@ -61,83 +78,131 @@ Below is an example with custom paths. Paths are relative to the `-p` argument p
 language: java
 build: maven
 resources:
-  requirements: ../../target/some_folder/requirements.yml
-  software_verification_cases: ../../target/some_folder/software_verification_cases.yml
-  manual_verification_results: ../../target/some_folder/manual_verification_results.yml
+  requirements: some_folder/requirements.yml
+  software_verification_cases: some_folder/software_verification_cases.yml
+  manual_verification_results: some_folder/manual_verification_results.yml
   annotations: ../../target/reqstool/annotations.yml
   test_results:
-    - ../../target/**/*.xml
+    - ../../target/surefire-reports/**/*.xml
+    - ../../target/failsafe-reports/**/*.xml
 ----
 
-== file: requirements.yml
+== File: requirements.yml
 
-Contains all the requirements.
+`requirements.yml` contains the requirements. It is the only required file.
 
-Below is an example of a `requirements.yml` file:
-
+.requirements.yml
 [source,yaml]
 ----
 metadata:
   urn: ms-101
   variant: microservice
-  title: Some Microservice Requirement Title
+  title: Some microservice requirements
   url: https://url.example.com
 
 requirements:
   - id: REQ_101
-    title: Title REQ_101
-    significance: may
-    description: Requirement with automated test and should have no implementation
-    rationale: Rationale REQ_001
-    categories: ["maintainability", "functional-suitability"]
-    implementation: N/A
+    title: Valid email addresses
+    significance: shall
+    description: The service shall reject email addresses without a domain.
+    rationale: Invalid addresses cause bounced messages.
+    categories: ["functional-suitability"]
+    implementation: in-code
+    references:
+      requirement_ids: ["REQ_102"]
+    revision: "0.0.1"
+
+  - id: REQ_102
+    title: Email address format
+    significance: should
+    description: An email address should follow the format of RFC 5322.
+    categories: ["compatibility"]
     lifecycle:
       state: obsolete
-      reason: Superseded by REQ_102
-    revision: 0.0.1
+      reason: Superseded by REQ_101
+    revision: "0.0.1"
 ----
 
-The `metadata` section is required to describe the application.
-
-In the `requirements` section, an array of requirements can be specified.
+The `metadata` section describes the dataset. `urn` and `title` are required. `variant` (`system`, `microservice` or `external`) and `url` are optional.
 
 === Required fields
 
-* `id` -- Must be unique within the project.
-* `title` -- A title of the requirement.
-* `significance` -- Could be `shall`, `should`, or `may`.
-* `description` -- Short text to describe the requirement.
-* `categories` -- Which categories the requirement relates to.
-* `revision` -- In which version the requirement was introduced.
+* `id`: Must be unique within the dataset.
+* `title`: A title for the requirement.
+* `significance`: `shall`, `should` or `may`.
+* `description`: Short text that describes the requirement.
+* `categories`: One or more categories. See xref:data.adoc#categories[Categories].
+* `revision`: The revision in which the requirement was introduced.
 
 === Optional fields
 
-* `rationale` -- Why this requirement is important.
-* `implementation` -- If this requirement requires a source code implementation or not. Acceptable values: `in-code` or `N/A`. Defaults to `in-code` if omitted.
-* `lifecycle` -- Provides four options: `draft`, `effective`, `obsolete`, `deprecated`. Defaults to `effective` if omitted. If set to `obsolete` or `deprecated`, reqstool will issue a warning during parsing when referenced in code or by other requirements, SVCs, or MVRs.
+* `rationale`: Why the requirement exists.
+* `implementation`: How the requirement is implemented: `in-code`, `configuration`, `platform`, `framework` or `N/A`. Defaults to `in-code`.
+* `lifecycle`: The state of the requirement, with a `reason`. The states are `draft`, `effective`, `deprecated` and `obsolete`. Defaults to `effective`. A `reason` is required for `deprecated` and `obsolete`. reqstool warns when something references a `deprecated` or `obsolete` requirement.
+* `references`: `requirement_ids` lists related requirements.
 
-== file: software_verification_cases.yml
+== File: software_verification_cases.yml
 
-Contains information about how specific requirements should be verified.
+`software_verification_cases.yml` describes how requirements are verified.
 
-One of the fields to be set on a software verification case is the verification type which can be selected from five pre-defined values: `automated-test`, `manual-test`, `review`, `platform`, `other`.
+.software_verification_cases.yml
+[source,yaml]
+----
+cases:
+  - id: SVC_101
+    requirement_ids: ["REQ_101"]
+    title: Reject an address without a domain
+    description: Call the validator with `user@` and expect a rejection.
+    verification: automated-test
+    revision: "0.0.1"
 
-All but `automated-test` expect at least one manual verification entry for that particular software verification case. The `automated-test` value expects at least one automated test to exist and preferably pass.
+  - id: SVC_102
+    requirement_ids: ["REQ_101"]
+    title: Check the sign-up form
+    verification: manual-test
+    instructions: Enter `user@` in the sign-up form and check that it shows an error.
+    revision: "0.0.1"
+----
 
-== file: manual_verification_results.yml
+Required fields are `id`, `requirement_ids`, `title`, `verification` and `revision`. Optional fields are `description`, `instructions`, `phase` and `lifecycle`.
 
-Contains information and the result of a manual verification case.
+`verification` is one of `automated-test`, `manual-test`, `review`, `platform` or `other`. An `automated-test` case needs at least one annotated test that passes. Every other value needs at least one manual verification result, and `reqstool validate` warns when there is none.
 
-== file: requirement_annotations.yml
+`phase` is `build` (default) or `post-build`. Post-build cases are informational unless you pass `--with-post-tests` to `reqstool status`.
 
-Typically generated by an annotations parser and lists all requirement annotations.
+== File: manual_verification_results.yml
 
-== file: svcs_annotations.yml
+`manual_verification_results.yml` contains the results of manual verification cases.
 
-Typically generated by an annotations parser and lists all software verification cases annotations.
+.manual_verification_results.yml
+[source,yaml]
+----
+results:
+  - id: MVR_101
+    svc_ids: ["SVC_102"]
+    comment: Checked on the staging environment.
+    pass: true
+    date: "2026-01-15T14:30:00Z"
+----
 
-== file: annotations.yml
+Required fields are `id`, `svc_ids` and `pass`. `comment` is optional. `date` is an RFC 3339 date-time with a time zone, and is required when more than one MVR refers to the same SVC.
 
-Lists all annotations, containing both requirements and software verification cases annotations.
+== File: annotations.yml
 
-Generated by default by the Python decorators parser. For Java projects, the Maven and Gradle plugins combine `requirements_annotations.yml` and `svcs_annotations.yml` into this file.
+`annotations.yml` lists where the annotations are in your code, for requirements (`implementations`) and for SVCs (`tests`).
+
+.annotations.yml
+[source,yaml]
+----
+requirement_annotations:
+  implementations:
+    REQ_101:
+      - elementKind: METHOD
+        fullyQualifiedName: com.example.EmailValidator.isValid
+  tests:
+    SVC_101:
+      - elementKind: METHOD
+        fullyQualifiedName: com.example.EmailValidatorTest.rejectsAddressWithoutDomain
+----
+
+The build generates this file. The Python and TypeScript tools write it directly. For Java, the annotation processor writes one file for the main code and one for the test code, and the Maven and Gradle plugins combine them into this file.
