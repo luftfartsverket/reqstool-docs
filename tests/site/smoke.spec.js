@@ -140,3 +140,12 @@ test("home presents aviation as one of the most regulated industries", async ({ 
   await expect(page.locator(".home h2", { hasText: /most regulated industries/i })).toHaveCount(1);
   await expect(page.locator(".home")).toContainText("LFV");
 });
+
+test("home lists code and build parts of each language group as bullets", async ({ page }) => {
+  await page.goto("/");
+  for (const language of ["Java", "Python", "TypeScript"]) {
+    const group = page.locator(".home .sect2", { has: page.locator("h3", { hasText: new RegExp(`^${language}$`) }) });
+    await expect(group.locator("ul li", { hasText: "In your code" }), language).toHaveCount(1);
+    await expect(group.locator("ul li", { hasText: "In your build" }), language).toHaveCount(1);
+  }
+});
