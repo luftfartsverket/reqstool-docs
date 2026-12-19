@@ -5,25 +5,46 @@
 reqstool links each requirement to the code that implements it and the tests that verify it, then tells you, your pipeline and your auditor exactly what is done. Your AI coding agent can use it too.
 
 [.buttons]
-xref:getting-started.adoc[Get started,role="button primary"] xref:reqstool-demo::index.adoc[See the demo,role="button"] https://github.com/reqstool[GitHub,role="button"]
+xref:getting-started.adoc[Get started,role="button primary"] xref:reqstool-demo::index.adoc[See the demo,role="button"]
 
 [.strip]
-* xref:reqstool-java-annotations::index.adoc[Java]
-* xref:reqstool-python-decorators::index.adoc[Python]
-* xref:reqstool-typescript-tags::index.adoc[TypeScript]
-* https://github.com/reqstool/reqstool-vscode[VS Code]
-* xref:reqstool-ai::index.adoc[Claude Code]
-* xref:reqstool-ai::index.adoc[GitHub Copilot]
+* xref:reqstool-java-annotations::index.adoc[Java], xref:reqstool-python-decorators::index.adoc[Python] and xref:reqstool-typescript-tags::index.adoc[TypeScript]
+* xref:reqstool-client::mcp.adoc[MCP server] for any agent, such as Claude Code, GitHub Copilot or Cursor
+* xref:reqstool-client::lsp.adoc[LSP server] and the https://github.com/reqstool/reqstool-vscode[VS Code extension]
 
-[.alt]
-== Traceability that lives in a spreadsheet does not hold
+[.jump]
+* On this page
+* <<features,What you can do>>
+* <<why,Why>>
+* <<how-it-works,How it works>>
+* <<agents,Agents and editors>>
+* <<ecosystem,Ecosystem>>
+* <<try,Try it>>
+
+[#features]
+== What you can do
+
+[.features]
+* *Trace each requirement.* See where it is implemented, which tests verify it and whether they pass.
+* *Track requirements over time.* Give each one a life-cycle state (`draft`, `effective`, `deprecated` or `obsolete`) and a revision. reqstool warns when something still refers to a deprecated or obsolete requirement.
+* *Reuse requirement sets.* Import requirements from other repositories and packages (local path, Git, Maven, npm or PyPI) and filter what you take. Every source is its own namespace, so `ext-001:REQ_101` and your own `REQ_101` never collide.
+* *Gate your pipeline.* `reqstool status --check-all-reqs-met` exits non-zero while a requirement is not implemented and passing.
+* *Report for auditors.* AsciiDoc or Markdown reports, and a JSON export.
+* *Record manual verification* next to the automated tests.
+* *Work with agents and editors.* An MCP server, an LSP server and a VS Code extension.
+* *Open source.* Developed in the open, MIT licensed.
+
+[#why.alt]
+== Traceability kept by hand does not hold
+
+When requirements are recorded in one place and the code and tests live in another, someone has to keep the two in step.
 
 [.cards]
 --
 [.card]
 ****
 .It drifts
-The spreadsheet says a requirement is done. The code and the tests moved on weeks ago, and nobody noticed.
+The record says a requirement is done. The code and the tests moved on weeks ago, and nobody noticed.
 ****
 
 [.card]
@@ -35,10 +56,11 @@ Before an audit someone digs through code, tickets and test reports to show that
 [.card]
 ****
 .The pipeline cannot see it
-A build goes green while a requirement has no implementation or a failing test, because nothing in CI knows about requirements.
+A build goes green while a requirement has no implementation or a failing test, unless something in CI checks the requirements.
 ****
 --
 
+[#how-it-works]
 == How it works
 
 [.cards.steps]
@@ -51,8 +73,8 @@ Requirements live in YAML next to your source, reviewed in the same pull request
 [source,yaml]
 ----
 requirements:
-  - id: REQ_FAILING_TEST
-    title: Validate email format
+  - id: REQ_PASS
+    title: Display greeting message
     significance: shall
 ----
 ****
@@ -64,44 +86,64 @@ Annotations link each requirement to the code that implements it and the tests t
 
 [source,java]
 ----
-@Requirements("REQ_FAILING_TEST")
-boolean isValidEmail(String s)
+@Requirements("REQ_PASS")
+String greet(String name)
 
-@SVCs("SVC_040")
-void shouldRejectInvalid()
+@SVCs("SVC_010")
+void shouldReturnGreetingWithName()
 ----
 ****
 
 [.card]
 ****
 .3. Build and check
-reqstool reads the requirements, the annotations and the JUnit results, and reports what is done. The exit code fails your pipeline.
+reqstool reads the requirements, the annotations and the JUnit results, and reports what is done. With `--check-all-reqs-met` the exit code fails your pipeline while a requirement is not met.
 
-.reqstool status, abridged
+.reqstool status --check-all-reqs-met, abridged
 [source,text]
 ----
 COMPLETE (1)
-  REQ_PASS
+  REQ_PASS            reqstool-demo
 
 INCOMPLETE (5)
-  REQ_FAILING_TEST  test failed
+  REQ_FAILING_TEST    reqstool-demo  automated test failed (0/1 passed)
   ...
 1/6 complete · 5 incomplete · FAIL
 ----
 ****
 --
 
-[.alt]
+reqstool reports at the level of detail you ask for. `compact` is one line, `normal` is the default, `verbose` adds a table of counts, and `extra-verbose` lists the implementations and tests behind each requirement. `--incomplete` shows only what is left, and `--format json` is for scripts.
+
+.reqstool status --verbosity verbose
+[source,text]
+----
+                                      REQUIREMENTS: 6
+╔═══════════════╤═════════════════════╤════════════════╤═════════════════╤════════════════╗
+║      URN      │ ID                  │ Implementation │ Automated Tests │  Manual Tests  ║
+╟───────────────┼─────────────────────┼────────────────┼─────────────────┼────────────────╢
+║ reqstool-demo │ REQ_PASS            │       2        │  2  2  -  -  -  │  1  1  -  -  - ║
+║ reqstool-demo │ REQ_MANUAL_FAIL     │       2        │  1  1  -  -  -  │  1  -  1  -  - ║
+║ reqstool-demo │ REQ_NOT_IMPLEMENTED │       0        │  1  1  -  -  -  │                ║
+║ reqstool-demo │ REQ_FAILING_TEST    │       2        │  1  -  1  -  -  │                ║
+║ reqstool-demo │ REQ_SKIPPED_TEST    │       2        │  1  -  -  1  -  │                ║
+║ reqstool-demo │ REQ_MISSING_TEST    │       2        │  -  -  -  -  1  │                ║
+║     Total     │                     │       10       │  5  4  1  1  1  │  2  1  1  -  - ║
+╚═══════════════╧═════════════════════╧════════════════╧═════════════════╧════════════════╝
+                T = Total, P = Passed, F = Failed, S = Skipped, M = Missing
+----
+
+[#agents.alt]
 == Your agent knows the requirements
 
-Your AI coding agent should not guess what is required or what is done. reqstool answers it, with the same verdict as the command line.
+Your AI coding agent should not guess what is required or what is done. reqstool answers it, with the same verdict as the command line. The agent can write the code while you follow the requirements and their status in your editor.
 
-[.cards]
+[.cards.pair]
 --
 [.card]
 ****
 .MCP server
-`reqstool mcp` exposes requirements, verification cases and status as tools for Claude, GitHub Copilot and other MCP clients.
+`reqstool mcp` gives agents tools such as `get_requirement_status`, `get_status` and `search` for requirements, verification cases and status. It works with any MCP client, for example Claude Code, GitHub Copilot or Cursor.
 
 xref:reqstool-client::mcp.adoc[MCP server documentation]
 ****
@@ -116,93 +158,75 @@ xref:reqstool-client::lsp.adoc[LSP server documentation]
 
 [.card]
 ****
+.In your editor
+The https://github.com/reqstool/reqstool-vscode[VS Code extension] and the LSP server let you view and navigate requirements, verification cases and their status from the code, whoever wrote it.
+****
+
+[.card]
+****
 .reqstool-ai plugin
-Skills and commands for Claude Code and GitHub Copilot CLI that add requirements, tag code and check status the way your project does.
+Slash commands and skills for Claude Code and GitHub Copilot CLI that add requirements, tag code and check status the way your project does.
 
 xref:reqstool-ai::index.adoc[reqstool-ai documentation]
 ****
 --
 
-.An agent asking the MCP server about a failing requirement: tool call and result as returned by reqstool 1.1.0 on reqstool-demo (JSON re-indented)
+.An agent asking the MCP server whether a requirement is done: tool call and result on reqstool-demo (JSON re-indented)
 [source,text]
 ----
-tools/call  get_requirement_status  {"id": "REQ_FAILING_TEST"}
+tools/call  get_requirement_status  {"id": "REQ_PASS"}
 
 {
-  "id": "REQ_FAILING_TEST",
+  "id": "REQ_PASS",
   "lifecycle_state": "effective",
-  "completed": false,
+  "completed": true,
   "implementations": 2,
   "implementation_type": "in-code",
   "automated_tests": {
-    "total": 1, "passed": 0, "failed": 1,
+    "total": 2, "passed": 2, "failed": 0,
     "skipped": 0, "missing": 0, "not_applicable": false
   },
   "manual_tests": {
-    "total": 0, "passed": 0, "failed": 0,
-    "skipped": 0, "missing": 0, "not_applicable": true
+    "total": 1, "passed": 1, "failed": 0,
+    "skipped": 0, "missing": 0, "not_applicable": false
   }
 }
 ----
 
-== What you get
-
-[.cards.compact]
---
-[.card]
-****
-.A gate in CI
-The exit code is the number of requirements that are not implemented and tested with a pass.
-****
-
-[.card]
-****
-.Reports for auditors
-AsciiDoc or Markdown reports that show where each requirement is implemented and tested.
-****
-
-[.card]
-****
-.Requirements across repositories
-Import requirements from other systems and libraries, from local paths, Git, Maven or PyPI.
-****
-
-[.card]
-****
-.Support in your editor
-The VS Code extension and the LSP server show requirement details where you write the code.
-****
-
-[.card]
-****
-.Manual verification
-Record the results of verification that cannot be automated, next to the automated tests.
-****
-
-[.card]
-****
-.Open source
-Developed in the open. Components are MIT licensed; reqstool-ai is Apache 2.0.
-****
---
-
-[.alt]
 == Born in aviation
 
 reqstool started at LFV, Sweden's air navigation service provider, where software supports air traffic and every requirement has to be shown to be built and tested. It is now open source, for any team that has to prove the same.
 
 xref:about.adoc[Read more about reqstool]
 
+[#ecosystem.alt]
 == The ecosystem
+
+Pick the group for your language. Each one has the annotations for your code and the plugins for your build.
+
+=== Core
 
 [.cards.tiles]
 --
 [.card]
 ****
 .xref:reqstool-client::index.adoc[Command line client]
-Status, reports, export, MCP and LSP servers. Python.
+Status, reports and export, plus the MCP and LSP servers. Python.
 ****
 
+[.card]
+****
+.xref:reqstool-demo::index.adoc[Demo project]
+A complete working example with Maven and Gradle.
+****
+--
+
+=== Java
+
+Annotations, with build plugins for Maven and Gradle.
+
+[.cards.tiles]
+--
 [.card]
 ****
 .xref:reqstool-java-annotations::index.adoc[Java annotations]
@@ -220,7 +244,14 @@ Assembles the reqstool artifact in your Maven build.
 .xref:reqstool-java-gradle-plugin::index.adoc[Gradle plugin]
 Assembles the reqstool artifact in your Gradle build.
 ****
+--
 
+=== Python
+
+Decorators, with build plugins for Hatch and Poetry.
+
+[.cards.tiles]
+--
 [.card]
 ****
 .xref:reqstool-python-decorators::index.adoc[Python decorators]
@@ -238,11 +269,35 @@ Build hook for Python projects using Hatch.
 .xref:reqstool-python-poetry-plugin::index.adoc[Poetry plugin]
 Build plugin for Python projects using Poetry.
 ****
+--
 
+=== TypeScript
+
+Tags for TypeScript and JavaScript, run as a command line tool from your build.
+
+[.cards.tiles]
+--
 [.card]
 ****
 .xref:reqstool-typescript-tags::index.adoc[TypeScript tags]
 `@Requirements` and `@SVCs` for TypeScript and JavaScript.
+****
+--
+
+=== Agents and editors
+
+[.cards.tiles]
+--
+[.card]
+****
+.xref:reqstool-client::mcp.adoc[MCP server]
+Tools for any MCP client. Part of the command line client.
+****
+
+[.card]
+****
+.xref:reqstool-client::lsp.adoc[LSP server]
+Requirement details and diagnostics in any editor. Part of the command line client.
 ****
 
 [.card]
@@ -256,18 +311,12 @@ Requirement details in the editor.
 .xref:reqstool-ai::index.adoc[reqstool-ai]
 Plugin for Claude Code and GitHub Copilot CLI.
 ****
-
-[.card]
-****
-.xref:reqstool-demo::index.adoc[Demo project]
-A complete working example with Maven and Gradle.
-****
 --
 
-[.alt]
+[#try]
 == Try it in five minutes
 
-Run reqstool against the demo project. One of its tests fails on purpose, so you see an incomplete requirement. You need Python 3.13 or later, pipx, JDK 25 or later, Maven and network access.
+Run reqstool against the demo project. Some of its requirements are incomplete on purpose, so you see what a failing check looks like. You need Python 3.13 or later, pipx, JDK 25 or later, Maven and network access.
 
 [source,bash]
 ----
@@ -278,4 +327,22 @@ cd reqstool-demo
 reqstool status local -p docs/reqstool
 ----
 
-Verified with reqstool 1.1. Continue with xref:getting-started.adoc[Getting started] for Java, Python and TypeScript projects, or read xref:overview.adoc[how reqstool works].
+You should see:
+
+[source,text]
+----
+Requirements status · reqstool-demo
+
+COMPLETE (1)
+  REQ_PASS            reqstool-demo
+
+INCOMPLETE (5)
+  REQ_MANUAL_FAIL     reqstool-demo  manual verification failed
+  REQ_NOT_IMPLEMENTED  reqstool-demo  not implemented
+  REQ_FAILING_TEST    reqstool-demo  automated test failed (0/1 passed)
+  REQ_SKIPPED_TEST    reqstool-demo  incomplete
+  REQ_MISSING_TEST    reqstool-demo  automated test missing
+1/6 complete · 5 incomplete · FAIL
+----
+
+In CI, add `--check-all-reqs-met` so the command exits non-zero while a requirement is not met. Continue with xref:getting-started.adoc[Getting started] for Java, Python and TypeScript projects, or read xref:overview.adoc[how reqstool works].

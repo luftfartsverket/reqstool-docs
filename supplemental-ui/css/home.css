@@ -22,6 +22,10 @@
 }
 
 .home #preamble .sectionbody {
+  max-width: 72rem;
+}
+
+.home #preamble > .sectionbody > .paragraph:first-child {
   max-width: 44rem;
 }
 
@@ -274,4 +278,127 @@
 
 .home .strip a:hover {
   color: var(--link);
+}
+
+.home .jump {
+  margin-top: 1.5rem;
+}
+
+.home .jump ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home .jump li {
+  margin: 0;
+}
+
+.home .jump li:first-child {
+  margin-right: 0.25rem;
+  color: var(--fg-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.home .jump p {
+  margin: 0;
+}
+
+.home .jump li:not(:first-child) a {
+  display: inline-block;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--fg);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.home .jump li:not(:first-child) a:hover {
+  border-color: var(--brand-green);
+}
+
+.home .sect1 {
+  scroll-margin-top: 4rem;
+}
+
+.home .features ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(30rem, 100%), 1fr));
+  gap: 1.25rem 3rem;
+  max-width: 72rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home .features li {
+  margin: 0;
+  min-width: 0;
+  padding-left: 1.5rem;
+  position: relative;
+  color: var(--fg-muted);
+}
+
+.home .features li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--brand-green);
+}
+
+.home .features li p {
+  margin: 0;
+}
+
+.home .features strong {
+  color: var(--fg);
+}
+
+.home .sect2 {
+  margin-top: 2.5rem;
+}
+
+.home .sect2 > h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.home .sect2 > .sectionbody > .paragraph {
+  margin: 0;
+}
+
+.home .sect2 > .sectionbody > .paragraph p {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--fg-muted);
+}
+
+.home .sect2 .cards {
+  margin-top: 1rem;
+}
+
+.home #preamble + .sect1 {
+  padding-top: 3rem;
+}
+
+.home .cards.pair {
+  grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+}
+
+.home .sect1 > .sectionbody > .openblock + .paragraph {
+  margin-top: 2rem;
 }
