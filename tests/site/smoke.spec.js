@@ -149,3 +149,51 @@ test("home lists code and build parts of each language group as bullets", async 
     await expect(group.locator("ul li", { hasText: "In your build" }), language).toHaveCount(1);
   }
 });
+
+const ecosystemRepos = {
+  "Command line client": "reqstool-client",
+  "Demo project": "reqstool-demo",
+  "Java annotations": "reqstool-java-annotations",
+  "Maven plugin": "reqstool-java-maven-plugin",
+  "Gradle plugin": "reqstool-java-gradle-plugin",
+  "Python decorators": "reqstool-python-decorators",
+  "Hatch plugin": "reqstool-python-hatch-plugin",
+  "Poetry plugin": "reqstool-python-poetry-plugin",
+  "TypeScript tags": "reqstool-typescript-tags",
+  "VS Code extension": "reqstool-vscode",
+  "reqstool AI": "reqstool-ai",
+};
+
+test("ecosystem cards link to their repository", async ({ page }) => {
+  await page.goto("/");
+  for (const [title, repo] of Object.entries(ecosystemRepos)) {
+    const card = page.locator(".home .cards.tiles .card", { has: page.locator(".title", { hasText: new RegExp(`^${title}$`) }) });
+    await expect(card, title).toHaveCount(1);
+    await expect(card.locator("a"), title).toHaveCount(1);
+    await expect(card.locator("a"), title).toHaveAttribute("href", `https://github.com/reqstool/${repo}`);
+  }
+});
+
+test("clicking anywhere on an ecosystem card follows its link", async ({ page }) => {
+  await page.route("https://github.com/**", (route) => route.fulfill({ body: "ok", contentType: "text/html" }));
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto("/");
+  const card = page.locator(".home .cards.tiles .card", { has: page.locator(".title", { hasText: /^Gradle plugin$/ }) });
+  await card.locator("p").click();
+  await page.waitForURL(/reqstool-java-gradle-plugin/);
+});
+
+test("ecosystem card links show a focus state", async ({ page }) => {
+  await page.goto("/");
+  const link = page.locator(".home .cards.tiles .card a").first();
+  await link.focus();
+  const outline = await link.evaluate((el) => getComputedStyle(el.closest(".card")).outlineStyle);
+  expect(outline).not.toBe("none");
+});
+
+test("home calls the plugin reqstool AI", async ({ page }) => {
+  await page.goto("/");
+  const text = await page.locator(".home").innerText();
+  expect(text).toContain("reqstool AI");
+  expect(text).not.toContain("reqstool-ai");
+});
