@@ -128,3 +128,15 @@ test("home exit-code claim names the flag that makes it true", async ({ page }) 
   await page.goto("/");
   await expect(page.locator(".home")).toContainText("--check-all-reqs-met");
 });
+
+test("home explains the columns of the verbose status table", async ({ page }) => {
+  await page.goto("/");
+  const key = page.locator(".home").getByText(/each cell .* total, passed, failed, skipped and missing/i);
+  await expect(key).toBeVisible();
+});
+
+test("home presents aviation as one of the most regulated industries", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".home h2", { hasText: /most regulated industries/i })).toHaveCount(1);
+  await expect(page.locator(".home")).toContainText("LFV");
+});
