@@ -115,7 +115,7 @@ INCOMPLETE (5)
 
 reqstool reports at the level of detail you ask for. `compact` is one line, `normal` is the default, `verbose` adds a table of counts, and `extra-verbose` lists the implementations and tests behind each requirement. `--incomplete` shows only what is left, and `--format json` is for scripts.
 
-.reqstool status --verbosity verbose
+.reqstool status --verbosity verbose (colours not shown)
 [source,text]
 ----
                                       REQUIREMENTS: 6
@@ -132,6 +132,8 @@ reqstool reports at the level of detail you ask for. `compact` is one line, `nor
 ╚═══════════════╧═════════════════════╧════════════════╧═════════════════╧════════════════╝
                 T = Total, P = Passed, F = Failed, S = Skipped, M = Missing
 ----
+
+Each cell in the two test columns reads T P F S M: total, passed, failed, skipped and missing. In a terminal the numbers are coloured, with passed in green, failed in red, skipped in yellow and missing in orange.
 
 [#agents.alt]
 == Your agent knows the requirements
@@ -193,9 +195,9 @@ tools/call  get_requirement_status  {"id": "REQ_PASS"}
 }
 ----
 
-== Born in aviation
+== Born in one of the most regulated industries
 
-reqstool started at LFV, Sweden's air navigation service provider, where software supports air traffic and every requirement has to be shown to be built and tested. It is now open source, for any team that has to prove the same.
+Aviation is one of the most regulated industries in the world. reqstool started at LFV, Sweden's air navigation service provider, where software supports air traffic and every requirement has to be shown to be built and tested. It was built around evidence that an auditor can check, and it is now open source, for any team that has to prove the same.
 
 xref:about.adoc[Read more about reqstool]
 
