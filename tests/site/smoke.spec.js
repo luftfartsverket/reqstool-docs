@@ -102,3 +102,29 @@ test("every internal link on home resolves", async ({ page, request, baseURL }) 
     expect(response.status(), href).toBeLessThan(400);
   }
 });
+
+test("home jump links point at sections that exist", async ({ page }) => {
+  await page.goto("/");
+  const targets = await page.$$eval(".home .jump a[href^='#']", (anchors) => anchors.map((a) => a.getAttribute("href").slice(1)));
+  expect(targets.length).toBeGreaterThanOrEqual(5);
+  for (const id of targets) {
+    await expect(page.locator(`.home [id="${id}"]`), id).toHaveCount(1);
+  }
+});
+
+test("home hero has no GitHub button", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".home .buttons a")).toHaveText(["Get started", "See the demo"]);
+});
+
+test("home names no reqstool version and no Apache licence", async ({ page }) => {
+  await page.goto("/");
+  const text = await page.locator("body").innerText();
+  expect(text).not.toMatch(/reqstool\s+v?\d+\.\d+/i);
+  expect(text).not.toMatch(/Apache/);
+});
+
+test("home exit-code claim names the flag that makes it true", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".home")).toContainText("--check-all-reqs-met");
+});
