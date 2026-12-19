@@ -267,7 +267,7 @@ A complete working example with Maven and Gradle.
 [.alt]
 == Try it in five minutes
 
-Run reqstool against the demo project. One of its tests fails on purpose, so you see an incomplete requirement. You need Python 3.13 or later, JDK 25 or later, Maven and network access.
+Run reqstool against the demo project. One of its tests fails on purpose, so you see an incomplete requirement. You need Python 3.13 or later, pipx, JDK 25 or later, Maven and network access.
 
 [source,bash]
 ----
