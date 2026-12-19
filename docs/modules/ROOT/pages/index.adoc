@@ -115,7 +115,7 @@ INCOMPLETE (5)
 
 reqstool reports at the level of detail you ask for. `compact` is one line, `normal` is the default, `verbose` adds a table of counts, and `extra-verbose` lists the implementations and tests behind each requirement. `--incomplete` shows only what is left, and `--format json` is for scripts.
 
-.reqstool status --verbosity verbose
+.reqstool status --verbosity verbose (colours not shown)
 [source,text]
 ----
                                       REQUIREMENTS: 6
@@ -132,6 +132,8 @@ reqstool reports at the level of detail you ask for. `compact` is one line, `nor
 ╚═══════════════╧═════════════════════╧════════════════╧═════════════════╧════════════════╝
                 T = Total, P = Passed, F = Failed, S = Skipped, M = Missing
 ----
+
+Each cell in the two test columns reads T P F S M: total, passed, failed, skipped and missing. In a terminal the numbers are coloured, with passed in green, failed in red, skipped in yellow and missing in orange.
 
 [#agents.alt]
 == Your agent knows the requirements
@@ -164,10 +166,10 @@ The https://github.com/reqstool/reqstool-vscode[VS Code extension] and the LSP s
 
 [.card]
 ****
-.reqstool-ai plugin
-Slash commands and skills for Claude Code and GitHub Copilot CLI that add requirements, tag code and check status the way your project does.
+.reqstool AI
+Skills, slash commands and plugins for Claude Code and GitHub Copilot CLI that add requirements, tag code and check status the way your project does.
 
-xref:reqstool-ai::index.adoc[reqstool-ai documentation]
+xref:reqstool-ai::index.adoc[reqstool AI documentation]
 ****
 --
 
@@ -193,16 +195,16 @@ tools/call  get_requirement_status  {"id": "REQ_PASS"}
 }
 ----
 
-== Born in aviation
+== Born in one of the most regulated industries
 
-reqstool started at LFV, Sweden's air navigation service provider, where software supports air traffic and every requirement has to be shown to be built and tested. It is now open source, for any team that has to prove the same.
+Aviation is one of the most regulated industries in the world. reqstool started at LFV, Sweden's air navigation service provider, where software supports air traffic and every requirement has to be shown to be built and tested. It was built around evidence that an auditor can check, and it is now open source, for any team that has to prove the same.
 
 xref:about.adoc[Read more about reqstool]
 
 [#ecosystem.alt]
 == The ecosystem
 
-Pick the group for your language. Each one has the annotations for your code and the plugins for your build.
+Pick the group for your language. Each one lists what goes in your code and what goes in your build.
 
 === Core
 
@@ -210,76 +212,79 @@ Pick the group for your language. Each one has the annotations for your code and
 --
 [.card]
 ****
-.xref:reqstool-client::index.adoc[Command line client]
+.https://github.com/reqstool/reqstool-client[Command line client]
 Status, reports and export, plus the MCP and LSP servers. Python.
 ****
 
 [.card]
 ****
-.xref:reqstool-demo::index.adoc[Demo project]
+.https://github.com/reqstool/reqstool-demo[Demo project]
 A complete working example with Maven and Gradle.
 ****
 --
 
 === Java
 
-Annotations, with build plugins for Maven and Gradle.
+* *In your code:* annotations
+* *In your build:* Maven plugin or Gradle plugin
 
 [.cards.tiles]
 --
 [.card]
 ****
-.xref:reqstool-java-annotations::index.adoc[Java annotations]
+.https://github.com/reqstool/reqstool-java-annotations[Java annotations]
 `@Requirements` and `@SVCs` for Java.
 ****
 
 [.card]
 ****
-.xref:reqstool-java-maven-plugin::index.adoc[Maven plugin]
+.https://github.com/reqstool/reqstool-java-maven-plugin[Maven plugin]
 Assembles the reqstool artifact in your Maven build.
 ****
 
 [.card]
 ****
-.xref:reqstool-java-gradle-plugin::index.adoc[Gradle plugin]
+.https://github.com/reqstool/reqstool-java-gradle-plugin[Gradle plugin]
 Assembles the reqstool artifact in your Gradle build.
 ****
 --
 
 === Python
 
-Decorators, with build plugins for Hatch and Poetry.
+* *In your code:* decorators
+* *In your build:* Hatch plugin or Poetry plugin
 
 [.cards.tiles]
 --
 [.card]
 ****
-.xref:reqstool-python-decorators::index.adoc[Python decorators]
+.https://github.com/reqstool/reqstool-python-decorators[Python decorators]
 `@Requirements` and `@SVCs` for Python.
 ****
 
 [.card]
 ****
-.xref:reqstool-python-hatch-plugin::index.adoc[Hatch plugin]
+.https://github.com/reqstool/reqstool-python-hatch-plugin[Hatch plugin]
 Build hook for Python projects using Hatch.
 ****
 
 [.card]
 ****
-.xref:reqstool-python-poetry-plugin::index.adoc[Poetry plugin]
+.https://github.com/reqstool/reqstool-python-poetry-plugin[Poetry plugin]
 Build plugin for Python projects using Poetry.
 ****
 --
 
 === TypeScript
 
-Tags for TypeScript and JavaScript, run as a command line tool from your build.
+* *In your code:* tags, for TypeScript and JavaScript
+* *In your build:* no plugin, run the tags tool as a command line step
 
 [.cards.tiles]
 --
 [.card]
 ****
-.xref:reqstool-typescript-tags::index.adoc[TypeScript tags]
+.https://github.com/reqstool/reqstool-typescript-tags[TypeScript tags]
 `@Requirements` and `@SVCs` for TypeScript and JavaScript.
 ****
 --
@@ -308,8 +313,8 @@ Requirement details in the editor.
 
 [.card]
 ****
-.xref:reqstool-ai::index.adoc[reqstool-ai]
-Plugin for Claude Code and GitHub Copilot CLI.
+.https://github.com/reqstool/reqstool-ai[reqstool AI]
+Skills and plugins for Claude Code and GitHub Copilot CLI.
 ****
 --
 

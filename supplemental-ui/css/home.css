@@ -402,3 +402,41 @@
 .home .sect1 > .sectionbody > .openblock + .paragraph {
   margin-top: 2rem;
 }
+
+.home .sect2 > .sectionbody > .ulist ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.25rem;
+  color: var(--fg-muted);
+}
+
+.home .sect2 > .sectionbody > .ulist li {
+  margin: 0;
+}
+
+.home .sect2 > .sectionbody > .ulist p {
+  margin: 0;
+}
+
+.home .sect2 > .sectionbody > .ulist strong {
+  color: var(--fg);
+}
+
+.home .cards.tiles .card {
+  position: relative;
+}
+
+.home .cards.tiles .card .title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.home .cards.tiles .card:focus-within {
+  outline: 2px solid var(--brand-green);
+  outline-offset: 2px;
+}
+
+.home .cards.tiles .card .title a:focus-visible {
+  outline: none;
+}
