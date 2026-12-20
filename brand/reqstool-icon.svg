@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 130 130" role="img" aria-labelledby="title desc">
+<title id="title">reqstool icon</title>
+<desc id="desc">White lowercase r in a closed, softly rounded green frame. A separate green rounded-square badge overlaps the lower-right corner, with a white rounded checkmark and a visible gap.</desc>
+<rect width="130" height="130" fill="#1D1D1D"/>
+<rect x="10.5" y="10.5" width="109" height="109" rx="22" fill="none" stroke="#70C95B" stroke-width="6.5"/>
+<path d="M41.5 42.5 H55.0 V53.0
+ C60.2 45.4 67.5 41.5 77.0 41.5
+ C82.1 41.5 86.8 42.5 91.0 44.6
+ L87.0 59.0
+ C83.3 57.4 79.6 56.6 75.8 56.6
+ C63.0 56.6 55.0 64.0 55.0 77.2
+ V101.5 H41.5 Z" fill="#fff"/>
+<path d="M94.2 77.0
+ C88.2 77.0 83.8 80.4 83.3 86.4
+ C82.8 92.7 82.8 104.6 83.3 110.5
+ C83.8 116.6 87.9 120.0 94.0 120.3
+ C100.0 120.6 109.5 120.6 115.2 120.3
+ C121.2 120.0 124.4 116.2 124.7 110.0
+ C125.0 103.7 125.0 92.8 124.7 86.8
+ C124.4 80.6 120.5 77.2 114.5 77.0
+ C108.5 76.7 100.2 76.7 94.2 77.0 Z" fill="#70C95B" stroke="#1D1D1D" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M90.8 98.0 L99.0 105.3 L115.0 89.5" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
