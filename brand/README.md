@@ -8,6 +8,7 @@
 | `reqstool-lockup-light.svg` | Icon tile and wordmark for light backgrounds |
 | `reqstool-social-preview.svg` / `.png` | 1280×640 social preview, uploaded manually in GitHub settings |
 | `reqstool-symbol-512.png` | Transparent 512 px symbol |
+| `reqstool-icon-512.png` | Opaque 512 px icon on the dark tile, for the GitHub org avatar and other places that need a PNG |
 
 The green is `#70C95B`. The wordmark is Lato Medium (500), version 2.015, converted to outlines so no font file is needed. Lato is licensed under the SIL Open Font License 1.1.
 
